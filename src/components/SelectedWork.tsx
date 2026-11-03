@@ -1,3 +1,4 @@
+import { useModal } from '../hooks/useModal';
 import { ProjectCard, ProjectDetails } from './ProjectPresentation';
 import React, { useState, useEffect, useRef } from 'react';
 import { getProjects, ProjectItem } from '../data/work';
@@ -23,35 +24,7 @@ export const SelectedWork: React.FC = () => {
     'overview' | 'pipeline' | 'modules' | 'portals' | 'tech' | 'caseStudy'
   >('overview');
 
-  const modalOverlayRef = useRef<HTMLDivElement>(null);
-
-  // Lock body scroll when modal is open and reset scroll position
-  useEffect(() => {
-    if (selectedProject) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-
-      if (modalOverlayRef.current) {
-        modalOverlayRef.current.scrollTop = 0;
-      }
-
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }
-  }, [selectedProject]);
-
-  // Handle ESC key to dismiss modal
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && selectedProject) {
-        setSelectedProject(null);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject]);
-
+  const modalOverlayRef = useModal(!!selectedProject, () => setSelectedProject(null));
   return (
     <section
       id="work"
@@ -205,9 +178,9 @@ export const SelectedWork: React.FC = () => {
                   </div>
 
                   {/* Primary Project Title */}
-                  <h4 className="text-xl md:text-2xl font-barlow font-black text-[#363636] uppercase tracking-tight group-hover:text-[#248a61] transition-colors leading-tight">
+                  <h3 className="text-xl md:text-2xl font-barlow font-black text-[#363636] uppercase tracking-tight group-hover:text-[#248a61] transition-colors leading-tight">
                     {project.title}
-                  </h4>
+                  </h3>
 
                   {/* Secondary Reference Code & Headline */}
                   <div className="flex flex-wrap items-center gap-2">
@@ -260,7 +233,7 @@ export const SelectedWork: React.FC = () => {
                   }}
                   className="text-xs font-poppins font-semibold text-[#248a61] hover:text-[#1f7552] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors"
                 >
-                  <span>{t.work.viewCaseStudy}</span>
+                  <span>{language === 'ar' ? 'عرض المشروع' : 'View Project'}</span>
                   <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </button>
                 <span className="text-[10px] font-poppins text-[#363636]/60 font-medium">
@@ -268,7 +241,7 @@ export const SelectedWork: React.FC = () => {
                     ? (language === 'ar' ? 'قريباً / قيد التطوير' : 'Coming Soon')
                     : project.statusNote.includes('Coming Soon') || project.statusNote.includes('قريباً')
                     ? (language === 'ar' ? 'قريباً' : 'Coming Soon')
-                    : (language === 'ar' ? 'تم التسليم' : 'Delivered'))}
+                    : project.status)}
                 </span>
               </div>
             </div>
@@ -278,7 +251,7 @@ export const SelectedWork: React.FC = () => {
 
       {/* Case Study Deep-Dive Modal */}
       {selectedProject && (
-        <div
+        <dialog aria-modal="true" aria-labelledby="project-dialog-title"
           ref={modalOverlayRef}
           data-project-overlay
           onClick={(e) => {
@@ -286,7 +259,7 @@ export const SelectedWork: React.FC = () => {
               setSelectedProject(null);
             }
           }}
-          className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-md overflow-y-auto pt-20 sm:pt-24 pb-12 px-3 sm:px-6 flex justify-center items-start animate-fade-in"
+          className="fixed inset-0 m-0 w-full max-w-none h-full max-h-none z-[80] bg-black/70 backdrop-blur-md overflow-y-auto pt-20 sm:pt-24 pb-12 px-3 sm:px-6 flex justify-center items-start animate-fade-in"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -296,7 +269,7 @@ export const SelectedWork: React.FC = () => {
             <button
               onClick={() => setSelectedProject(null)}
               className="absolute top-4 right-4 sm:top-6 sm:right-6 rtl:right-auto rtl:left-4 rtl:sm:left-6 w-11 h-11 rounded-full bg-[#363636]/10 hover:bg-[#248a61] text-[#363636] hover:text-white flex items-center justify-center transition-colors cursor-pointer z-20 focus:outline-none focus:ring-2 focus:ring-[#248a61]"
-              aria-label={language === 'ar' ? 'إغلاق تفاصيل المشروع' : 'Close project details'}
+              data-modal-close aria-label={language === 'ar' ? 'إغلاق تفاصيل المشروع' : 'Close project details'}
             >
               <X className="w-5 h-5" />
             </button>
@@ -324,7 +297,7 @@ export const SelectedWork: React.FC = () => {
                     {selectedProject.location}
                   </span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-barlow font-black text-[#363636] uppercase tracking-tight leading-tight">
+                <h3 id="project-dialog-title" className="text-2xl sm:text-3xl md:text-4xl font-barlow font-black text-[#363636] uppercase tracking-tight leading-tight">
                   {selectedProject.title} <span className="text-[#248a61]">— {selectedProject.headline}</span>
                 </h3>
 
@@ -678,7 +651,7 @@ export const SelectedWork: React.FC = () => {
             </div>
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </section>
   );

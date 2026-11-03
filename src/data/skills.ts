@@ -62,7 +62,7 @@ export const SKILL_CATEGORIES_EN: SkillCategory[] = [
     skills: [
       { name: "RTL / LTR Bi-Directional UI", level: "Production" },
       { name: "Modern Standard Arabic Localization", level: "Production" },
-      { name: "UAE / Oman Regional Projects", level: "Delivered" },
+      { name: "UAE and Oman project experience", level: "Experience" },
       { name: "Multi-Currency & VAT Compliance", level: "Production" },
       { name: "International Client Delivery", level: "Active" }
     ]
@@ -120,7 +120,7 @@ export const SKILL_CATEGORIES_AR: SkillCategory[] = [
     skills: [
       { name: "إدارة رموز JWT ودورة حياتها", level: "مستوى إنتاجي" },
       { name: "نظام الصلاحيات المتعدد (RBAC)", level: "مستوى إنتاجي" },
-      { name: "تشفير كلمات المرور (BCrypt)", level: "مستوى إنتاجي" },
+      { name: "تجزئة كلمات المرور (BCrypt)", level: "مستوى إنتاجي" },
       { name: "أمان CORS وتصفية الطلبات", level: "متقدم" },
       { name: "سجلات التتبع والتدقيق", level: "مستوى إنتاجي" }
     ]
@@ -131,7 +131,7 @@ export const SKILL_CATEGORIES_AR: SkillCategory[] = [
     skills: [
       { name: "واجهات ثنائية الاتجاه (RTL / LTR)", level: "مستوى إنتاجي" },
       { name: "تعريب احترافي بالعربية الفصحى", level: "مستوى إنتاجي" },
-      { name: "مشاريع لشركات في الإمارات وعُمان", level: "مُسلَّمة تجارياً" },
+      { name: "خبرة مشاريع في الإمارات وعُمان", level: "خبرة مشاريع" },
       { name: "حسابات الضرائب وتعدد العملات", level: "مستوى إنتاجي" },
       { name: "التواصل وإدارة المشاريع الدولية", level: "نشط" }
     ]

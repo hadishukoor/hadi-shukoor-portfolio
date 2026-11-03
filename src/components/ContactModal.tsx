@@ -1,3 +1,4 @@
+import { useModal } from '../hooks/useModal';
 import React, { useState, useEffect } from 'react';
 import {
   X,
@@ -58,6 +59,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     if (isOpen) {
       setViewMode(defaultToDetailedForm ? 'detailed' : 'quick');
       setSubmitted(false);
+      setPrepared('');
       setFormErrors({});
       if (preselectedService) {
         setFormData((prev) => ({ ...prev, projectType: preselectedService }));
@@ -65,26 +67,21 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     }
   }, [isOpen, defaultToDetailedForm, preselectedService]);
 
-  // ESC key listener to close modal
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
+  const dialogRef = useModal(isOpen, onClose);
+  const [copyError, setCopyError] = useState('');
+  const [prepared, setPrepared] = useState('');
   if (!isOpen) return null;
 
   // Clipboard copy handler
-  const handleCopy = (type: 'email' | 'phone', text: string) => {
-    navigator.clipboard.writeText(text);
+  const handleCopy = async (type: 'email' | 'phone', text: string) => {
+    try {
+    await navigator.clipboard.writeText(text);
+    setCopyError('');
     setCopiedField(type);
     setTimeout(() => {
       setCopiedField((current) => (current === type ? null : current));
     }, 2200);
+    } catch { setCopyError(language === 'ar' ? 'تعذر النسخ. حدد بيانات التواصل وانسخها يدوياً.' : 'Could not copy. Select the contact details and copy them manually.'); }
   };
 
   // Primary WhatsApp action
@@ -93,7 +90,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
       language === 'ar'
         ? 'مرحباً هادي، أود مناقشة متطلبات مشروع برمجي معك.'
         : CONTACT_INFO.whatsappPrefillText;
-    const text = encodeURIComponent(customText || defaultText);
+    const text = encodeURIComponent(customText || prepared || defaultText);
     window.open(`${CONTACT_INFO.whatsappUrl}?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -103,9 +100,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
       language === 'ar' ? 'استفسار مشروع برمجي — هادي شكور' : CONTACT_INFO.emailSubject
     );
     const body = encodeURIComponent(
-      language === 'ar'
+      prepared || (language === 'ar'
         ? 'مرحباً هادي،\n\nأود مناقشة تفاصيل مشروع برمجي معك:\n\nنوع المشروع:\nالجدول الزمني التقديري:\nالتفاصيل:'
-        : CONTACT_INFO.emailBody
+        : CONTACT_INFO.emailBody)
     );
     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
   };
@@ -126,68 +123,49 @@ export const ContactModal: React.FC<ContactModalProps> = ({
       errors.message = language === 'ar' ? 'يرجى كتابة نبذة عن المشروع المراد بناؤه.' : "Please tell me briefly what you'd like to build.";
     }
     setFormErrors(errors);
-    return Object.keys(errors).length === 0;
+    const first = Object.keys(errors)[0];
+    if (first) document.getElementById(`inquiry-${first}`)?.focus();
+    return !first;
   };
 
-  const handleDetailedSubmitWhatsApp = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-
-    setSubmitted(true);
-    const messageLines = [
-      language === 'ar' ? `مرحباً هادي! اسمي ${formData.name.trim()}.` : `Hi Hadi! My name is ${formData.name.trim()}.`,
-      `${language === 'ar' ? 'البريد الإلكتروني' : 'Email'}: ${formData.email.trim()}`,
-      formData.phone ? `${language === 'ar' ? 'الهاتف' : 'Phone'}: ${formData.phone.trim()}` : '',
-      `${language === 'ar' ? 'نوع المشروع' : 'Project Type'}: ${formData.projectType}`,
-      '',
-      `${language === 'ar' ? 'المتطلبات والأهداف' : 'Requirements'}:`,
+  const prepareInquiry = () => {
+    const payload = [
+      `${language === 'ar' ? 'الاسم' : 'Name'}: ${formData.name.trim()}`,
+      `${language === 'ar' ? 'البريد' : 'Email'}: ${formData.email.trim()}`,
+      `${language === 'ar' ? 'الهاتف' : 'Phone'}: ${formData.phone.trim()}`,
+      `${language === 'ar' ? 'نوع المشروع' : 'Project type'}: ${formData.projectType}`,
       formData.message.trim(),
-    ].filter(Boolean);
-
-    const fullMessage = messageLines.join('\n');
-    setTimeout(() => {
-      openWhatsApp(fullMessage);
-    }, 400);
+    ].join('\n');
+    setPrepared(payload); setSubmitted(true);
+    return payload;
   };
-
-  const handleDetailedSubmitEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-
-    setSubmitted(true);
-    const subject = encodeURIComponent(
-      language === 'ar'
-        ? `استفسار مشروع: ${formData.projectType} — ${formData.name}`
-        : `Project Inquiry: ${formData.projectType} — ${formData.name}`
-    );
-    const body = encodeURIComponent(
-      language === 'ar'
-        ? `مرحباً هادي،\n\nاسمي ${formData.name.trim()}.\n\nنوع المشروع: ${formData.projectType}\nالهاتف: ${
-            formData.phone.trim() || 'لم يتم التحديد'
-          }\nالبريد: ${formData.email.trim()}\n\nنطاق المشروع والأهداف:\n${formData.message.trim()}\n\nمع التحية،\n${formData.name.trim()}`
-        : `Hi Hadi,\n\nMy name is ${formData.name.trim()}.\n\nProject Type: ${formData.projectType}\nPhone: ${
-            formData.phone.trim() || 'Not provided'
-          }\nEmail: ${formData.email.trim()}\n\nProject Scope & Goals:\n${formData.message.trim()}\n\nBest regards,\n${formData.name.trim()}`
-    );
-    window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
+  const handleDetailedSubmitWhatsApp = (event: React.FormEvent) => {
+    event.preventDefault(); if (!validateForm()) return;
+    openWhatsApp(prepareInquiry());
+  };
+  const handleDetailedSubmitEmail = (event: React.MouseEvent) => {
+    event.preventDefault(); if (!validateForm()) return;
+    const payload = prepareInquiry();
+    window.location.href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(language === 'ar' ? 'استفسار مشروع' : 'Project inquiry')}&body=${encodeURIComponent(payload)}`;
   };
 
   return (
-    <div
+    <dialog ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-xs animate-fade-in"
+      className="fixed inset-0 m-0 w-full max-w-none h-full max-h-none z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-xs animate-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div className="relative w-full max-w-xl bg-[#ede6df] border border-[#248a61]/30 rounded-3xl p-6 sm:p-8 md:p-9 shadow-2xl max-h-[92vh] overflow-y-auto transition-all">
+        {copyError && <p role="alert">{copyError}</p>}
         {/* Close Button (direction-aware) */}
         <button
           onClick={onClose}
           className="absolute top-5 right-5 rtl:right-auto rtl:left-5 sm:top-6 sm:right-6 rtl:sm:right-auto rtl:sm:left-6 p-2 rounded-full bg-[#363636]/10 hover:bg-[#248a61] text-[#363636] hover:text-white transition-colors cursor-pointer z-10"
-          aria-label={language === 'ar' ? 'إغلاق النافذة' : 'Close dialog'}
+          data-modal-close aria-label={language === 'ar' ? 'إغلاق النافذة' : 'Close dialog'}
         >
           <X className="w-5 h-5" />
         </button>
@@ -200,13 +178,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             <div className="w-14 h-14 rounded-full bg-[#248a61]/15 text-[#248a61] flex items-center justify-center mb-4">
               <Check className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-barlow font-black uppercase text-[#363636] mb-2 tracking-tight">
-              {language === 'ar' ? 'تم تجهيز الاستفسار' : 'CONNECTION INITIATED'}
+            <h3 id="contact-modal-title" className="text-2xl sm:text-3xl font-barlow font-black uppercase text-[#363636] mb-2 tracking-tight">
+              {language === 'ar' ? 'تم تجهيز الاستفسار' : 'Inquiry prepared'}
             </h3>
             <p className="text-xs sm:text-sm font-poppins text-[#363636]/75 max-w-sm mb-6 leading-relaxed">
               {language === 'ar'
-                ? 'تم تجهيز بيانات استفسارك بنجاح. إذا لم يتم فتح تطبيق واتساب أو البريد تلقائياً، يمكنك النقر على الأزرار أدناه.'
-                : "Your inquiry has been formatted. If WhatsApp or your email client didn't open automatically, use the buttons below."}
+                ? 'تم تجهيز استفسارك. افتح واتساب أو تطبيق البريد أدناه، ثم أرسل الرسالة من التطبيق.'
+                : "Your inquiry is prepared. Open WhatsApp or your email application below, then send the message there."}
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <button
@@ -301,8 +279,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   id="modal-copy-email-btn"
                   onClick={() => handleCopy('email', CONTACT_INFO.email)}
                   className="sm:col-span-4 flex items-center justify-center gap-1.5 px-4 py-3.5 rounded-2xl border border-[#363636]/15 hover:border-[#248a61] bg-white/60 hover:bg-white text-xs font-poppins font-medium text-[#363636] hover:text-[#248a61] transition-all cursor-pointer"
-                  title="Copy email address"
-                  aria-label="Copy email address to clipboard"
+                  title={language === 'ar' ? 'نسخ البريد الإلكتروني' : 'Copy email address'}
+                  aria-label={language === 'ar' ? 'نسخ البريد الإلكتروني' : 'Copy email address to clipboard'}
                 >
                   {copiedField === 'email' ? (
                     <>
@@ -327,7 +305,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 <a
                   href={`tel:${CONTACT_INFO.phone}`}
                   className="flex items-center gap-2 hover:text-[#248a61] transition-colors"
-                  title="Call Hadi Shukoor"
+                  title={language === 'ar' ? 'الاتصال بهادي شكور' : 'Call Hadi Shukoor'}
                 >
                   <Phone className="w-3.5 h-3.5 text-[#248a61]" />
                   <span className="font-medium font-mono" dir="ltr">{CONTACT_INFO.phoneFormatted}</span>
@@ -363,7 +341,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     handle: CONTACT_INFO.linkedinHandle,
                     href: CONTACT_INFO.linkedinUrl,
                     icon: Linkedin,
-                    ariaLabel: 'Connect with Hadi Shukoor on LinkedIn',
+                    ariaLabel: language === 'ar' ? 'التواصل مع هادي شكور على لينكد إن' : 'Connect with Hadi Shukoor on LinkedIn',
                   },
                   {
                     number: '02',
@@ -371,7 +349,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     handle: `@${CONTACT_INFO.instagramHandle}`,
                     href: CONTACT_INFO.instagramUrl,
                     icon: Instagram,
-                    ariaLabel: 'Follow Hadi Shukoor on Instagram',
+                    ariaLabel: language === 'ar' ? 'متابعة هادي شكور على إنستغرام' : 'Follow Hadi Shukoor on Instagram',
                   },
                   {
                     number: '03',
@@ -379,7 +357,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     handle: `/${CONTACT_INFO.facebookHandle}`,
                     href: CONTACT_INFO.facebookUrl,
                     icon: Facebook,
-                    ariaLabel: 'View Hadi Shukoor on Facebook',
+                    ariaLabel: language === 'ar' ? 'عرض حساب هادي شكور على فيسبوك' : 'View Hadi Shukoor on Facebook',
                   },
                 ] as SocialLinkData[]).map((item) => (
                   <SocialCard key={item.platform} data={item} compact={true} />
@@ -437,13 +415,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               </p>
             </div>
 
-            <form onSubmit={handleDetailedSubmitWhatsApp} className="space-y-3.5">
+            <form noValidate onSubmit={handleDetailedSubmitWhatsApp} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
+                  <label htmlFor="inquiry-name" className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
                     {language === 'ar' ? 'الاسم / الشركة *' : 'Your Name / Company *'}
                   </label>
-                  <input
+                  <input id="inquiry-name" required aria-invalid={!!formErrors.name} aria-describedby={formErrors.name ? "error-name" : undefined}
                     type="text"
                     value={formData.name}
                     onChange={(e) => {
@@ -456,15 +434,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     } focus:border-[#248a61] text-[#363636] text-sm focus:outline-none transition-colors`}
                   />
                   {formErrors.name && (
-                    <p className="text-[11px] text-red-600 font-poppins mt-1">{formErrors.name}</p>
+                    <p id="error-name" role="alert" className="text-[11px] text-red-600 font-poppins mt-1">{formErrors.name}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
+                  <label htmlFor="inquiry-email" className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
                     {language === 'ar' ? 'البريد الإلكتروني *' : 'Email Address *'}
                   </label>
-                  <input
+                  <input id="inquiry-email" required aria-invalid={!!formErrors.email} aria-describedby={formErrors.email ? "error-email" : undefined}
                     type="email"
                     value={formData.email}
                     onChange={(e) => {
@@ -477,17 +455,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     } focus:border-[#248a61] text-[#363636] text-sm focus:outline-none transition-colors`}
                   />
                   {formErrors.email && (
-                    <p className="text-[11px] text-red-600 font-poppins mt-1">{formErrors.email}</p>
+                    <p id="error-email" role="alert" className="text-[11px] text-red-600 font-poppins mt-1">{formErrors.email}</p>
                   )}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
+                  <label htmlFor="inquiry-phone" className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
                     {language === 'ar' ? 'رقم الهاتف / واتساب (اختياري)' : 'Phone / WhatsApp (Optional)'}
                   </label>
-                  <input
+                  <input id="inquiry-phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -497,10 +475,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
+                  <label htmlFor="inquiry-projectType" className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
                     {language === 'ar' ? 'نوع المشروع المطلوب' : 'What are you looking to build?'}
                   </label>
-                  <select
+                  <select id="inquiry-projectType"
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-[#363636]/15 focus:border-[#248a61] text-[#363636] text-sm focus:outline-none transition-colors"
@@ -534,10 +512,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
+                <label htmlFor="inquiry-message" className="block text-[11px] font-poppins text-[#363636]/80 font-semibold uppercase tracking-wider mb-1">
                   {language === 'ar' ? 'متطلبات وأهداف المشروع *' : 'Project Requirements & Goals *'}
                 </label>
-                <textarea
+                <textarea id="inquiry-message" required aria-invalid={!!formErrors.message} aria-describedby={formErrors.message ? "error-message" : undefined}
                   rows={3}
                   value={formData.message}
                   onChange={(e) => {
@@ -554,7 +532,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   } focus:border-[#248a61] text-[#363636] text-sm focus:outline-none transition-colors resize-none`}
                 />
                 {formErrors.message && (
-                  <p className="text-[11px] text-red-600 font-poppins mt-1">{formErrors.message}</p>
+                  <p id="error-message" role="alert" className="text-[11px] text-red-600 font-poppins mt-1">{formErrors.message}</p>
                 )}
               </div>
 
@@ -581,6 +559,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   );
 };

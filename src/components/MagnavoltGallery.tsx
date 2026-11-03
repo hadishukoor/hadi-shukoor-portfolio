@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom';
 import { Expand, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-type Screenshot = {
+export type Screenshot = {
+  src?: string;
   file: string;
   width: number;
   height: number;
@@ -28,7 +29,7 @@ const screenshots: Screenshot[] = [
 function ScreenshotImage({ shot, ar, eager = false }: { shot: Screenshot; ar: boolean; eager?: boolean }) {
   return (
     <div className="w-full overflow-hidden bg-white" style={{ aspectRatio: `${shot.width} / ${shot.displayHeight ?? shot.height}` }}>
-      <img src={`/projects/magnavolt/${shot.file}.webp`} width={shot.width} height={shot.height}
+      <img src={shot.src || `/projects/magnavolt/${shot.file}.webp`} width={shot.width} height={shot.height}
         alt={ar ? shot.altAr : shot.altEn} loading={eager ? 'eager' : 'lazy'} decoding="async"
         className="block w-full h-auto max-w-none" />
     </div>
@@ -37,7 +38,7 @@ function ScreenshotImage({ shot, ar, eager = false }: { shot: Screenshot; ar: bo
 
 const controlClass = 'min-h-11 rounded-xl border border-[#363636]/25 px-3 py-2 text-sm font-semibold hover:bg-[#248a61]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#248a61] cursor-pointer';
 
-function ImageViewer({ shot, ar, onClose, trigger }: { shot: Screenshot; ar: boolean; onClose: () => void; trigger: HTMLButtonElement | null }) {
+export function ImageViewer({ shot, ar, onClose, trigger }: { shot: Screenshot; ar: boolean; onClose: () => void; trigger: HTMLButtonElement | null }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [originalSize, setOriginalSize] = useState(false);

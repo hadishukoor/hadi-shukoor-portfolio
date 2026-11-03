@@ -1,10 +1,12 @@
 import React from 'react';
+import { getEngineeringTerritories } from '../data/focus';
 import { getSkillCategories } from '../data/skills';
 import { useLanguage } from '../context/LanguageContext';
 import { Layers, Server, Database, Shield, Wrench, Code2 } from 'lucide-react';
 
 export const StackSection: React.FC = () => {
   const { language, t } = useLanguage();
+  const territories = getEngineeringTerritories(language);
   const categories = getSkillCategories(language);
 
   const getCategoryIcon = (idx: number) => {
@@ -70,6 +72,7 @@ export const StackSection: React.FC = () => {
                   {cat.description}
                 </p>
 
+                <p className="text-xs leading-relaxed mb-4 text-[#363636]/80">{territories[idx]?.description}</p>
                 <div className="space-y-2">
                   {cat.skills.map((skill) => (
                     <div

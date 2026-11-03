@@ -1,3 +1,4 @@
+import { useModal } from '../hooks/useModal';
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Globe } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -22,29 +23,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigate, activ
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Keyboard navigation: ESC closes mobile menu
+  const menuRef = useModal(mobileMenuOpen, () => setMobileMenuOpen(false));
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+    const query = matchMedia('(min-width: 1024px)');
+    const close = () => { if (query.matches) setMobileMenuOpen(false); };
+    query.addEventListener('change', close);
+    return () => query.removeEventListener('change', close);
+  }, []);
 
   const navLinks = [
-    { label: t.nav.philosophy, id: 'philosophy' },
+
     { label: t.nav.about, id: 'about' },
     { label: t.nav.experience, id: 'experience' },
     { label: t.nav.work, id: 'work' },
     { label: t.nav.stack, id: 'stack' },
+    { label: language === 'ar' ? 'طريقة العمل' : 'Approach', id: 'philosophy' },
     { label: t.nav.contact, id: 'contact' },
   ];
 
   const handleLinkClick = (id: string) => {
     setMobileMenuOpen(false);
-    onNavigate(id);
+    requestAnimationFrame(() => onNavigate(id));
   };
 
   const toggleLanguage = () => {
@@ -95,10 +94,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigate, activ
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-7 text-[11px] font-poppins font-semibold tracking-[0.2em] text-[#363636]">
             {navLinks.map((link) => (
-              <button
+              <a href={`#${link.id}`}
                 key={link.id}
                 id={`nav-link-${link.id}`}
-                onClick={() => handleLinkClick(link.id)}
+                aria-current={activeSection === link.id ? 'location' : undefined}
+                onClick={event => { event.preventDefault(); handleLinkClick(link.id); }}
                 className={`relative py-1 transition-colors duration-300 hover:text-[#248a61] cursor-pointer group uppercase ${
                   activeSection === link.id ? 'text-[#248a61]' : ''
                 }`}
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigate, activ
                     activeSection === link.id ? 'w-full' : 'w-0 group-hover:w-full'
                   }`}
                 />
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -168,12 +168,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigate, activ
       </header>
 
       {/* Mobile Drawer */}
-      <div
+      {mobileMenuOpen && <dialog ref={menuRef} aria-label={language === 'ar' ? 'القائمة الرئيسية' : 'Main navigation'} aria-modal="true"
         id="mobile-nav-drawer"
-        className={`fixed inset-0 z-40 bg-[#e3d9d1] flex flex-col justify-center items-center gap-7 transition-all duration-300 lg:hidden border-b border-[#363636]/10 px-6 ${
+        className={`fixed inset-0 m-0 w-full max-w-none h-full max-h-none z-40 bg-[#e3d9d1] flex flex-col justify-center items-center gap-7 transition-all duration-300 lg:hidden border-b border-[#363636]/10 px-6 ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
+        <button data-modal-close onClick={() => setMobileMenuOpen(false)} className="absolute top-5 end-5 p-3 rounded-full focus-visible:outline-2" aria-label={language === 'ar' ? 'إغلاق القائمة الرئيسية' : 'Close main menu'}><X /></button>
         {/* Mobile Language Switcher Inside Drawer */}
         <div className="flex items-center gap-2 bg-[#ede6df] border border-[#363636]/15 rounded-full p-1 shadow-xs mb-2">
           <button
@@ -198,13 +199,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigate, activ
 
         <div className="flex flex-col items-center gap-4.5 text-lg font-poppins font-bold tracking-[0.18em] text-[#363636]">
           {navLinks.map((link) => (
-            <button
+            <a href={`#${link.id}`}
               key={link.id}
-              onClick={() => handleLinkClick(link.id)}
+              onClick={event => { event.preventDefault(); handleLinkClick(link.id); }}
               className="hover:text-[#248a61] transition-colors py-1 uppercase"
             >
               {link.label}
-            </button>
+            </a>
           ))}
           <button
             id="mobile-lets-build-btn"
@@ -218,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigate, activ
             <ArrowUpRight className="w-4 h-4 rtl:rotate-[-90deg]" />
           </button>
         </div>
-      </div>
+      </dialog>}
     </>
   );
 };

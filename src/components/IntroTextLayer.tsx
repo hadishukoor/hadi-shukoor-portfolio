@@ -10,6 +10,7 @@ export const IntroTextLayer: React.FC = () => {
   const { language, isRTL } = useLanguage();
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let ticking = false;
 
     const handleScroll = () => {

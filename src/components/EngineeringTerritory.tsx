@@ -137,9 +137,9 @@ export const EngineeringTerritory: React.FC = () => {
             <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/60">
               <span className="flex items-center gap-1.5">
                 <Terminal className="w-3.5 h-3.5 text-[#248a61]" />
-                <span>Deterministic Contracts</span>
+                <span>{language === 'ar' ? 'مثال توضيحي' : 'Illustrative example'}</span>
               </span>
-              <span className="text-[#248a61] font-bold">100% TESTED</span>
+              <span className="text-[#248a61] font-bold">Validation-focused development</span>
             </div>
           </div>
 

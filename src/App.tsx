@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -24,20 +24,27 @@ function PortfolioApp() {
   const [selectedService, setSelectedService] = useState('');
   const [activeSection, setActiveSection] = useState('hero');
 
-  const scrollToSection = (sectionId: string) => {
-    setActiveSection(sectionId);
-    if (sectionId === 'hero') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const headerOffset = 84;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-    }
+  const scrollToSection = (sectionId: string, record = true) => {
+    const aliases: Record<string, string> = { workflow: 'philosophy', territory: 'stack', 'ai-engineering': 'philosophy' };
+    const id = aliases[sectionId] || sectionId;
+    const element = document.getElementById(id);
+    if (!element) return;
+    if (record && location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+    element.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    element.tabIndex = -1; element.focus({ preventScroll: true });
+    setActiveSection(id);
   };
+  useEffect(() => {
+    const navigate = () => scrollToSection(location.hash.slice(1) || 'hero', false);
+    if (location.hash) requestAnimationFrame(navigate);
+    window.addEventListener('popstate', navigate);
+    window.addEventListener('hashchange', navigate);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActiveSection(entry.target.id);
+    }, { rootMargin: '-15% 0px -65% 0px' });
+    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+    return () => { observer.disconnect(); window.removeEventListener('popstate', navigate); window.removeEventListener('hashchange', navigate); };
+  }, []);
 
   const handleOpenQuickContact = () => {
     setDetailedInquiry(false);
@@ -71,40 +78,11 @@ function PortfolioApp() {
           onOpenContact={handleOpenQuickContact}
         />
 
-        {/* 2. Fast Tech Marquee Ribbon */}
-        <TechMarquee />
-
-        {/* 3. Kinetic Opposing Big-Text Typography */}
-        <div className="relative w-full overflow-hidden">
-          <IntroTextLayer />
-        </div>
-
-        {/* 4. Engineering Manifesto & Principles */}
-        <PhilosophySection />
-
-        {/* 5. 7-Stage Software Engineering Lifecycle */}
-        <WorkflowSection />
-
-        {/* 6. Personal Introduction + Photo Frame (Who I am & What I build) */}
-        <PersonalIntro
-          onExploreExperience={() => scrollToSection('experience')}
-          onOpenContact={handleOpenQuickContact}
-        />
-
-        {/* 7. Commercial Experience & Education (Including International Contracts) */}
-        <ExperienceSection />
-
-        {/* 8. Selected Work (Magnavolt UAE Flagship, Sands PPF Oman Bilingual, Hera-Lux, Compost) */}
         <SelectedWork />
-
-        {/* 9. Engineering Territories Carousel */}
-        <EngineeringTerritory />
-
-        {/* 10. Technology Matrix by Category */}
+        <PersonalIntro onExploreExperience={() => scrollToSection('experience')} onOpenContact={handleOpenQuickContact} />
+        <ExperienceSection />
         <StackSection />
-
-        {/* 11. AI-Assisted Engineering Practice */}
-        <AIEngineeringSection />
+        <PhilosophySection />
 
         {/* 12. Main Page Direct Contact Hub */}
         <ContactSection onOpenDetailedInquiry={() => handleOpenDetailedInquiry()} />

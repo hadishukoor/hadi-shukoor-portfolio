@@ -71,7 +71,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "MySQL",
       "Docker"
     ],
-    "summary": "Designed, developed and deployed a corporate website and service-management platform for a UAE technical-services business, connecting service requests, technician workflows, customer records, quotations, invoicing and payment tracking.",
+    "summary": "Designed the logo and interfaces, built and deployed the corporate website and service-management platform, and continue to maintain it.",
     "detailedDescription": [
       "I designed, developed and deployed MAGNAVOLT’s public website and service-management platform as the sole full-stack developer, and continue to maintain it."
     ],
@@ -89,7 +89,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       {
         "title": "My contribution",
         "points": [
-          "Created the original application design and codebase as the sole developer, deployed the project and continue to maintain it.",
+          "Designed the MAGNAVOLT logo and application interfaces, created the codebase as the sole developer, deployed the project and continue to maintain it.",
           "Refined responsive administration and mobile-oriented technician interfaces, customer/company synchronization, staff lifecycle safeguards and authentication sessions.",
           "Improved QuestPDF generation by embedding branding assets, avoiding dependencies on developer-machine file paths."
         ]
@@ -422,7 +422,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     role: "Full Stack Developer",
     status: "PROJECT SHOWCASE",
     cardStatus: "Project Preview",
-    coverImage: "/projects/sands-ppf/arabic-homepage.png",
+    coverImage: "/projects/sands-ppf/arabic-homepage.webp",
     coverAlt: "SANDS PPF Arabic homepage with vehicle imagery, navigation and an introduction to car protection services in Oman.",
     coverCaption: "Website preview — Arabic homepage",
     location: "Remote (Oman-based Client)",
@@ -460,7 +460,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       { label: "System Tiers", value: "2 (Public + Admin)" },
       { label: "Data Pipeline", value: "Sheets Sync" }
     ],
-    link: "https://sands-ppf-frontend-rbobc56xc-hadishukoor111-8206s-projects.vercel.app/ar",
+    link: null,
     githubUrl: null,
     statusNote: "Project showcase — bilingual website and warranty platform"
   },
@@ -502,7 +502,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     ],
     link: null,
     githubUrl: null,
-    statusNote: "Project Link Coming Soon"
+    statusNote: ""
   },
   {
     id: "compost-platform",
@@ -534,7 +534,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     ],
     link: null,
     githubUrl: null,
-    statusNote: "Project Link Coming Soon"
+    statusNote: ""
   }
 ];
 
@@ -556,7 +556,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
       "MySQL",
       "Docker"
     ],
-    "summary": "صممت وطورت ونشرت موقعاً مؤسسياً ومنصة لإدارة الخدمات لشركة خدمات فنية في الإمارات، تربط طلبات الخدمة ومهام الفنيين وسجلات العملاء وعروض الأسعار والفواتير وتتبع الدفعات.",
+    "summary": "صممت الشعار والواجهات، وبنيت ونشرت موقع الشركة ومنصة إدارة الخدمات، وأواصل صيانتهما.",
     "detailedDescription": [
       "صممت وطورت ونشرت موقع MAGNAVOLT العام ومنصة إدارة الخدمات بصفتي المطور الوحيد للمشروع، وأواصل صيانته."
     ],
@@ -574,7 +574,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
       {
         "title": "مساهمتي",
         "points": [
-          "أنشأت التصميم الأصلي والكود البرمجي للمشروع بالكامل بصفتي المطور الوحيد، وتوليت النشر وأواصل الصيانة.",
+          "صممت شعار MAGNAVOLT وواجهات التطبيق، وأنشأت الكود البرمجي بصفتي المطور الوحيد، وتوليت النشر وأواصل الصيانة.",
           "حسّنت واجهات الإدارة المتجاوبة ومهام الفنيين على الجوال، ومزامنة سجلات العملاء والشركات، وضوابط إدارة الموظفين وجلسات المصادقة.",
           "حسّنت توليد مستندات QuestPDF بتضمين أصول الهوية البصرية، لإزالة الاعتماد على مسارات ملفات جهاز المطور."
         ]
@@ -907,7 +907,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
     role: "مطور برمجيات متكامل (Full Stack)",
     status: "عرض المشروع",
     cardStatus: "معاينة المشروع",
-    coverImage: "/projects/sands-ppf/arabic-homepage.png",
+    coverImage: "/projects/sands-ppf/arabic-homepage.webp",
     coverAlt: "الصفحة الرئيسية العربية لموقع SANDS PPF، مع صورة سيارة وروابط التنقل والتعريف بخدمات حماية السيارات في عُمان.",
     coverCaption: "معاينة الموقع — الصفحة الرئيسية العربية",
     location: "عن بُعد (مشروع لشركة في سلطنة عُمان)",
@@ -945,7 +945,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
       { label: "مستويات النظام", value: "2 (بوابة عامة + لوحة إدارة)" },
       { label: "خط مزامنة البيانات", value: "مزامنة آلية مع Sheets" }
     ],
-    link: "https://sands-ppf-frontend-rbobc56xc-hadishukoor111-8206s-projects.vercel.app/ar",
+    link: null,
     githubUrl: null,
     statusNote: "عرض المشروع — موقع ثنائي اللغة ومنصة لإدارة الضمان"
   },
@@ -971,7 +971,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
     summary:
       "تطبيق تجارة إلكترونية متكامل مبني على بنية MERN Stack، يشمل إدارة شاملة لكتالوج المنتجات، مسارات سلة المشتريات التفاعلية، ولوحة تحكم إدارية للمتجر.",
     detailedDescription: [
-      "تطوير واجهات REST برمجة مخصصة في Node/Express لتتبع المخزون، وتعديلات سلة التسوق، وحسابات الدفع.",
+      "تطوير واجهات برمجة تطبيقات REST مخصصة في Node/Express لتتبع المخزون، وتعديلات سلة التسوق، وحسابات الدفع.",
       "هندسة نماذج ومخططات MongoDB للمنتجات والمستخدمين ورموز الجلسات وانتقالات حالات الطلبات.",
       "تطوير لوحة تحكم إدارية متجاوبة لمتابعة إضافة المنتجات ومعالجة طلبات الشراء الواردة."
     ],
@@ -987,7 +987,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
     ],
     link: null,
     githubUrl: null,
-    statusNote: "رابط المشروع سيتوفر قريباً"
+    statusNote: ""
   },
   {
     id: "compost-platform",
@@ -1019,7 +1019,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
     ],
     link: null,
     githubUrl: null,
-    statusNote: "رابط المشروع سيتوفر قريباً"
+    statusNote: ""
   }
 ];
 

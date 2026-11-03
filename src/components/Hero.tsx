@@ -15,6 +15,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact }) => {
 
   // Mouse move perspective tracking
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const handleMouseMove = (e: MouseEvent) => {
       const { innerWidth, innerHeight } = window;
       const x = (e.clientX - innerWidth / 2) / (innerWidth / 2);
@@ -76,7 +77,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full bg-[#e3d9d1] flex items-center justify-center overflow-hidden pt-28 md:pt-32 pb-16"
+      className="hero-viewport relative w-full bg-[#e3d9d1] flex items-center justify-center overflow-hidden pt-24 sm:pt-28 pb-20 sm:pb-20"
     >
       {/* Background SVG artwork with perspective tilt */}
       <div
@@ -171,9 +172,9 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact }) => {
       {/* Central Content */}
       <div className="relative z-10 flex flex-col items-center text-center px-4 sm:px-6 max-w-5xl mx-auto">
         {/* Professional Identity Eyebrow */}
-        <div className="mb-4 md:mb-5 flex items-center gap-3">
+        <div className="mb-3 md:mb-4 flex items-center gap-3">
           <span className="h-px w-8 md:w-12 bg-gradient-to-r from-transparent via-[#248a61] to-transparent" />
-          <span className="text-[#248a61] text-[10px] sm:text-xs font-poppins font-bold tracking-[0.25em] uppercase flex items-center gap-2">
+          <span className="text-[#248a61] text-[10px] sm:text-xs font-poppins font-bold tracking-[0.08em] sm:tracking-[0.2em] uppercase flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#248a61] animate-pulse" />
             {t.hero.role}
           </span>
@@ -181,7 +182,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact }) => {
         </div>
 
         {/* Complete Name: MOHAMMAD HADI SHUKOOR / محمد هادي شكور */}
-        <div className="overflow-hidden mb-4 md:mb-5 select-none w-full max-w-4xl">
+        <div className="overflow-hidden mb-3 md:mb-4 select-none w-full max-w-4xl">
           {language === 'en' ? (
             <h1 className="flex flex-col items-center justify-center text-[13vw] sm:text-[10.5vw] md:text-[8vw] lg:text-[7.2vw] leading-[0.88] font-barlow font-black text-[#363636] tracking-[-0.03em] uppercase">
               <span className="sr-only">Mohammad Hadi Shukoor — Software Developer</span>
@@ -241,34 +242,20 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact }) => {
           )}
         </div>
 
-        {/* Subtitle Words: BUILDING PRODUCTION WEB SYSTEMS & APIs */}
-        <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 mb-4 md:mb-5 text-xs sm:text-sm md:text-base lg:text-lg font-poppins tracking-[0.16em]">
-          <span className="text-[#363636]/80 font-normal uppercase">{t.hero.subtitle.building}</span>
-          <span className="text-[#363636]/80 font-normal uppercase">{t.hero.subtitle.production}</span>
-          <span className="text-[#248a61] font-bold uppercase">{t.hero.subtitle.web}</span>
-          <span className="text-[#363636]/80 font-normal uppercase">{t.hero.subtitle.systems}</span>
-          <span className="text-[#248a61] font-bold uppercase">{t.hero.subtitle.and}</span>
-          <span className="text-[#248a61] font-bold normal-case">{t.hero.subtitle.apis}</span>
-        </div>
-
-        {/* Emerald glowing divider */}
-        <div className="flex items-center gap-3 mb-4 md:mb-5">
-          <span className="w-10 md:w-16 h-px bg-gradient-to-r from-transparent to-[#248a61]/50" />
-          <span className="w-2 h-2 rounded-full bg-[#248a61] shadow-[0_0_10px_rgba(36,138,97,0.7)] animate-pulse" />
-          <span className="w-10 md:w-16 h-px bg-gradient-to-l from-transparent to-[#248a61]/50" />
-        </div>
+        <p className="text-sm sm:text-base md:text-lg font-poppins font-semibold text-[#248a61] tracking-normal sm:tracking-wide mb-3">{t.hero.positioning}</p>
+        <p className="text-xs sm:text-sm font-poppins text-[#363636]/70 leading-relaxed mb-3">{t.hero.personalStatement}</p>
 
         {/* Descriptive positioning statement */}
-        <p className="text-[#363636]/85 text-xs sm:text-sm md:text-base font-poppins font-normal max-w-xl leading-relaxed tracking-wide mb-6 md:mb-7">
+        <p className="text-[#363636]/85 text-xs sm:text-sm md:text-base font-poppins font-normal max-w-xl leading-relaxed tracking-normal mb-4 md:mb-5">
           {t.hero.description}
         </p>
 
         {/* Floating engineering metadata chips */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 md:mb-9 max-w-2xl">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-5 md:mb-6 max-w-2xl">
           {t.hero.tags.map((tag, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#363636]/5 hover:bg-[#248a61]/10 border border-[#363636]/10 hover:border-[#248a61]/30 text-[#363636] hover:text-[#248a61] text-[10px] md:text-[11px] font-poppins font-medium tracking-wider uppercase transition-all duration-200"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#363636]/5 hover:bg-[#248a61]/10 border border-[#363636]/10 hover:border-[#248a61]/30 text-[#363636] hover:text-[#248a61] text-[10px] md:text-[11px] font-poppins font-medium tracking-normal sm:tracking-wide uppercase transition-all duration-200"
             >
               <span className="w-1 h-1 rounded-full bg-[#248a61]" />
               <span>{tag.label}</span>
@@ -281,7 +268,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact }) => {
           <button
             id="hero-explore-work-btn"
             onClick={onExploreWork}
-            className="group relative px-7 py-3.5 rounded-full bg-[#248a61] hover:bg-[#1f7552] text-white text-xs sm:text-sm font-poppins font-semibold tracking-[0.15em] uppercase overflow-hidden transition-all duration-300 shadow-[0_4px_16px_rgba(36,138,97,0.3)] hover:shadow-[0_6px_22px_rgba(36,138,97,0.45)] hover:scale-105 cursor-pointer"
+            className="group relative px-7 py-3.5 rounded-full bg-[#248a61] hover:bg-[#1f7552] text-white text-xs sm:text-sm font-poppins font-semibold tracking-[0.06em] sm:tracking-[0.12em] uppercase overflow-hidden transition-all duration-300 shadow-[0_4px_16px_rgba(36,138,97,0.3)] hover:shadow-[0_6px_22px_rgba(36,138,97,0.45)] hover:scale-105 cursor-pointer"
           >
             <span className="relative z-10 flex items-center gap-2">
               <span>{t.hero.exploreWork}</span>
@@ -293,7 +280,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenContact }) => {
             <button
               id="hero-lets-build-btn"
               onClick={onOpenContact}
-              className="px-6 py-3.5 rounded-full border border-[#363636]/20 hover:border-[#248a61] bg-transparent hover:bg-[#248a61]/10 text-[#363636] hover:text-[#248a61] text-xs sm:text-sm font-poppins font-semibold tracking-[0.15em] uppercase transition-all duration-300 hover:scale-105 cursor-pointer"
+              className="px-6 py-3.5 rounded-full border border-[#363636]/20 hover:border-[#248a61] bg-transparent hover:bg-[#248a61]/10 text-[#363636] hover:text-[#248a61] text-xs sm:text-sm font-poppins font-semibold tracking-[0.06em] sm:tracking-[0.12em] uppercase transition-all duration-300 hover:scale-105 cursor-pointer"
             >
               {t.hero.letsBuild}
             </button>

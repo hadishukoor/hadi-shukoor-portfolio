@@ -19,7 +19,7 @@ export const ENGINEERING_TERRITORIES: TerritoryCard[] = [
     description:
       "Building resilient web interfaces that handle complex business state without degrading performance. Prioritizing clear component contracts, keyboard accessibility, and predictable reactive flows.",
     technologies: ["React.js", "TypeScript", "Tailwind CSS", "React Hooks", "Vite"],
-    principles: ["Deterministic state", "Zero UI lag", "Fluid responsiveness", "Accessible inputs"]
+    principles: ["Deterministic state", "Responsive interactions", "Fluid responsiveness", "Accessible inputs"]
   },
   {
     id: "backend-apis",
@@ -120,7 +120,7 @@ export const ENGINEERING_TERRITORIES_AR: TerritoryCard[] = [
     tagline: "رموز لا مركزية، حماية الأدوار، وتأمين حدود النظام",
     description:
       "تطبيق آليات قوية للتحقق من الهوية عبر رموز JWT وصلاحيات الوصول المستندة للأدوار (RBAC) لضمان وصول كل مستخدم وفني وإداري لنطاقه المصرح به فقط.",
-    technologies: ["JWT", "RBAC", "Bcrypt / تشفير كلمات المرور", "وسائط حماية الأدوار", "CORS"],
+    technologies: ["JWT", "RBAC", "Bcrypt / تجزئة كلمات المرور", "وسائط حماية الأدوار", "CORS"],
     principles: ["مبدأ الحد الأدنى من الصلاحيات", "مصادقة لا مركزية خفيفة", "حماية صارمة للحدود", "عزل تام للجلسات"]
   },
   {

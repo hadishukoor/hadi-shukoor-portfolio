@@ -28,7 +28,7 @@ export const PhilosophySection: React.FC = () => {
   return (
     <section
       id="philosophy"
-      className="relative w-full bg-[#e3d9d1] py-24 md:py-32 px-4 sm:px-6 md:px-12 border-t border-[#363636]/10 z-20"
+      className="relative w-full bg-[#e3d9d1] py-16 md:py-20 px-4 sm:px-6 md:px-12 border-t border-[#363636]/10 z-20"
     >
       {/* Precision corner registration brackets */}
       <div className="absolute top-6 left-4 sm:left-6 z-10 pointer-events-none">
@@ -107,6 +107,7 @@ export const PhilosophySection: React.FC = () => {
       </div>
 
       {/* Subtle section contour transition */}
+      <p className="max-w-7xl mx-auto mt-8 text-sm leading-relaxed font-poppins text-[#363636]/80">{language === 'ar' ? 'أستخدم الذكاء الاصطناعي لاستكشاف الأفكار وصياغة المسودات البرمجية، وأراجع النتائج وأختبرها قبل دمجها. تشمل طريقة عملي فهم المتطلبات والتصميم والتطوير والتكامل والاختبار والنشر والتحسين المستمر.' : 'I use AI to explore ideas and draft code, then review and test the results before integration. My working approach covers requirements, design, development, integration, testing, deployment and ongoing improvement.'}</p>
       <SectionContourLines className="mt-14 opacity-30" />
     </section>
   );

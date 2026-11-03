@@ -109,68 +109,68 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenContact }) => 
             </h4>
             <ul className="space-y-2.5 text-xs font-poppins text-[#e3d9d1]/70">
               <li>
-                <button
-                  onClick={() => onNavigate('hero')}
+                <a href="#hero"
+                  onClick={event => { event.preventDefault(); onNavigate('hero'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
                   {language === 'ar' ? 'البداية والتقديم' : 'Overview & Hero'}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('about')}
+                <a href="#about"
+                  onClick={event => { event.preventDefault(); onNavigate('about'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
                   {t.nav.about}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('work')}
+                <a href="#work"
+                  onClick={event => { event.preventDefault(); onNavigate('work'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
                   {t.nav.work}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('experience')}
+                <a href="#experience"
+                  onClick={event => { event.preventDefault(); onNavigate('experience'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
                   {t.nav.experience}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('workflow')}
+                <a href="#philosophy"
+                  onClick={event => { event.preventDefault(); onNavigate('workflow'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
                   {t.nav.workflow}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('territory')}
+                <a href="#stack"
+                  onClick={event => { event.preventDefault(); onNavigate('territory'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
                   {language === 'ar' ? 'قطاعات الهندسة' : 'Engineering Focus'}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('stack')}
+                <a href="#stack"
+                  onClick={event => { event.preventDefault(); onNavigate('stack'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
                   {t.nav.stack}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('contact')}
+                <a href="#contact"
+                  onClick={event => { event.preventDefault(); onNavigate('contact'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
                   {t.nav.contact}
-                </button>
+                </a>
               </li>
             </ul>
           </div>

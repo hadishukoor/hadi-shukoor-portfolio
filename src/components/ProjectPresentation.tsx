@@ -1,5 +1,6 @@
-import React from 'react';
-import { MagnavoltGallery } from './MagnavoltGallery';
+import { MagnavoltCollage } from './MagnavoltCollage';
+import React, { lazy, Suspense } from 'react';
+const MagnavoltGallery = lazy(() => import('./MagnavoltGallery').then(module => ({ default: module.MagnavoltGallery })));
 import { ArrowUpRight } from 'lucide-react';
 import { ProjectItem } from '../data/work';
 import { useLanguage } from '../context/LanguageContext';
@@ -59,19 +60,21 @@ export const ProjectCard: React.FC<{ project: ProjectItem; onOpen: () => void; f
   const { language } = useLanguage();
   const ar = language === 'ar';
   const content = project.presentation!;
+  const magnavolt = project.id === 'magnavolt-erp';
   return (
-    <article className={`min-w-0 rounded-3xl bg-[#ede6df] border ${featured ? 'border-2 border-[#248a61]/30' : 'border-[#248a61]/25'} p-6 sm:p-8 ${featured ? 'md:p-12' : ''} font-poppins shadow-sm`}>
-      <div className="flex flex-wrap items-start gap-3 mb-5">
+    <article className={`min-w-0 rounded-3xl bg-[#ede6df] border ${featured ? 'border-2 border-[#248a61]/30' : 'border-[#248a61]/25'} p-6 sm:p-8 ${featured && !magnavolt ? 'md:p-12' : ''} font-poppins shadow-sm`}>
+      <div className={`flex flex-wrap items-start gap-3 ${magnavolt ? 'mb-3' : 'mb-5'}`}>
         <span className="rounded-full bg-[#248a61] text-white px-3 py-1 text-xs leading-relaxed font-semibold">{project.status}</span>
         <span className="text-xs leading-relaxed text-[#363636]/75">{project.category}</span>
         <LocationBadge project={project} />
       </div>
-      <div className={featured ? 'grid lg:grid-cols-2 gap-8 items-start' : 'space-y-5'}>
+      <div className={featured && !magnavolt ? 'grid lg:grid-cols-2 gap-8 items-start' : 'space-y-5'}>
         <div className="min-w-0 space-y-4">
           {!featured && <WebsitePreview project={project} onOpen={onOpen} />}
           <BrandVisual project={project} />
           <h3 className="font-barlow text-3xl sm:text-4xl font-black leading-tight break-words text-[#363636]">{project.title}</h3>
           {project.headline && <p className="text-lg font-semibold leading-snug text-[#248a61]">{project.headline}</p>}
+          {magnavolt && <MagnavoltCollage />}
           <p className="text-sm font-semibold leading-relaxed text-[#363636]">{project.role}</p>
           {content.secondaryStatus && <p className="text-sm text-[#248a61] font-semibold">{content.secondaryStatus}</p>}
           <p className="text-sm sm:text-base leading-relaxed text-[#363636]/85">{project.summary}</p>
@@ -86,7 +89,7 @@ export const ProjectCard: React.FC<{ project: ProjectItem; onOpen: () => void; f
             <button id={project.id === 'magnavolt-erp' ? 'magnavolt-case-study-btn' : project.id === 'gem-bid-compliance' ? 'gem-project-concept-btn' : `${project.id}-project-btn`} onClick={onOpen} className={`${actionClass} bg-[#248a61] text-white hover:bg-[#1b6a4a] cursor-pointer`}>{content.action}</button>
           </div>
         </div>
-        {featured && <div className="min-w-0 space-y-5"><WebsitePreview project={project} onOpen={onOpen} /><Architecture project={project} /></div>}
+        {featured && !magnavolt && <div className="min-w-0 space-y-5"><WebsitePreview project={project} onOpen={onOpen} /><Architecture project={project} /></div>}
       </div>
     </article>
   );
@@ -102,7 +105,7 @@ export function ProjectDetails({ project }: { project: ProjectItem }) {
         <p className="text-sm font-semibold text-[#248a61]">{project.status}</p>
         <LocationBadge project={project} />
         {content.secondaryStatus && <p className="text-sm">{content.secondaryStatus}</p>}
-        <h3 className="font-barlow text-2xl sm:text-3xl md:text-4xl font-black leading-tight break-words">{content.fullTitle}</h3>
+        <h3 id="project-dialog-title" className="font-barlow text-2xl sm:text-3xl md:text-4xl font-black leading-tight break-words">{content.fullTitle}</h3>
         <p className="text-sm leading-relaxed">{content.detailRole || project.role}</p>
       </header>
       <section className="space-y-3">
@@ -110,7 +113,7 @@ export function ProjectDetails({ project }: { project: ProjectItem }) {
         {project.detailedDescription.map(text => <p key={text} className="text-sm sm:text-base leading-relaxed">{text}</p>)}
       </section>
       <BrandVisual project={project} />
-      {project.id === 'magnavolt-erp' && <><WebsitePreview project={project} /><MagnavoltGallery /></>}
+      {project.id === 'magnavolt-erp' && <><WebsitePreview project={project} /><Suspense fallback={<p role="status">{ar ? 'تحميل الصور…' : 'Loading screenshots…'}</p>}><MagnavoltGallery /></Suspense></>}
       <div className="divide-y divide-[#363636]/15 border-y border-[#363636]/15">
         {project.caseStudySections?.map((section, index) => content.compactSections ? (
           <section key={section.title} className="py-4 space-y-3">

@@ -20,6 +20,7 @@ interface ContactSectionProps {
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenDetailedInquiry }) => {
   const { language, t } = useLanguage();
+  const [copyError, setCopyError] = useState('');
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
 
   const socialLinks: SocialLinkData[] = [
@@ -29,7 +30,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenDetailedIn
       handle: CONTACT_INFO.linkedinHandle,
       href: CONTACT_INFO.linkedinUrl,
       icon: Linkedin,
-      ariaLabel: 'Connect with Hadi Shukoor on LinkedIn',
+      ariaLabel: language === 'ar' ? 'التواصل مع هادي شكور على لينكد إن' : 'Connect with Hadi Shukoor on LinkedIn',
     },
     {
       number: '02',
@@ -37,7 +38,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenDetailedIn
       handle: `@${CONTACT_INFO.instagramHandle}`,
       href: CONTACT_INFO.instagramUrl,
       icon: Instagram,
-      ariaLabel: 'Follow Hadi Shukoor on Instagram',
+      ariaLabel: language === 'ar' ? 'متابعة هادي شكور على إنستغرام' : 'Follow Hadi Shukoor on Instagram',
     },
     {
       number: '03',
@@ -45,16 +46,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenDetailedIn
       handle: `/${CONTACT_INFO.facebookHandle}`,
       href: CONTACT_INFO.facebookUrl,
       icon: Facebook,
-      ariaLabel: 'View Hadi Shukoor on Facebook',
+      ariaLabel: language === 'ar' ? 'عرض حساب هادي شكور على فيسبوك' : 'View Hadi Shukoor on Facebook',
     },
   ];
 
-  const handleCopy = (type: 'email' | 'phone', text: string) => {
-    navigator.clipboard.writeText(text);
+  const handleCopy = async (type: 'email' | 'phone', text: string) => {
+    try { await navigator.clipboard.writeText(text); setCopyError('');
     setCopiedField(type);
     setTimeout(() => {
       setCopiedField((current) => (current === type ? null : current));
-    }, 2200);
+    }, 2200); } catch { setCopyError(language === 'ar' ? 'تعذر النسخ. انسخ بيانات التواصل يدوياً.' : 'Could not copy. Copy the contact details manually.'); }
   };
 
   const openWhatsApp = () => {
@@ -81,7 +82,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenDetailedIn
   return (
     <section id="contact" className="relative py-20 md:py-28 bg-[#ede6df] text-[#363636] border-t border-[#363636]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-        {/* Editorial Container */}
+        {copyError && <p role="alert">{copyError}</p>}
+      {/* Editorial Container */}
         <div className="relative bg-[#f5ede4] border border-[#363636]/10 rounded-3xl p-6 sm:p-12 lg:p-16 shadow-xs overflow-hidden">
           {/* Subtle architectural background indicator */}
           <div className="absolute top-8 right-10 rtl:right-auto rtl:left-10 font-barlow font-black text-6xl sm:text-8xl text-[#363636]/5 select-none pointer-events-none">

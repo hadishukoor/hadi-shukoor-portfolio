@@ -24,6 +24,8 @@ export interface TranslationContent {
       and: string;
       apis: string;
     };
+    positioning: string;
+    personalStatement: string;
     description: string;
     tags: { label: string; sub?: string }[];
     exploreWork: string;
@@ -249,17 +251,15 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
         and: "&",
         apis: "APIs",
       },
-      description:
-        "Building production web applications, business systems, APIs, and workflow automation from requirements to deployment. Specializing in enterprise ERP platforms, CRM systems, and secure client-admin portals.",
+      positioning: "Business Websites, Systems & APIs",
+      personalStatement: "Clear purpose. Thoughtful design. Practical software.",
+      description: "I design and build business websites, service-management platforms, and APIs—from interface design to deployment and ongoing maintenance.",
       tags: [
-        { label: "FULL STACK" },
-        { label: "BUSINESS AUTOMATION" },
-        { label: "ERP / CRM SYSTEMS" },
-        { label: "APIs & INTEGRATIONS" },
-        { label: "DATABASES & RBAC" },
-        { label: "AI-POWERED SYSTEMS" },
+        { label: "Full-Stack Development" },
+        { label: "Business Systems" },
+        { label: "APIs & Integrations" },
       ],
-      exploreWork: "Explore Systems",
+      exploreWork: "View My Work",
       letsBuild: "Let's Build",
       scrollExplore: "Explore",
     },
@@ -312,7 +312,7 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
       titlePart1: "HOW I BRING SYSTEMS",
       titlePart2: "TO LIFE",
       description:
-        "A methodical 7-stage software development process guaranteeing predictable delivery, traceable engineering, and maintainable software.",
+        "A methodical 7-stage software development process supporting clear delivery, traceable engineering, and maintainable software.",
       deliverablesLabel: "Key Engineering Deliverables:",
       stages: [
         {
@@ -421,7 +421,7 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
       titlePart1: "SELECTED",
       titlePart2: "WORK",
       description:
-        "Real production applications and software systems built with clear architecture, normalized schemas, and end-to-end delivery.",
+        "Selected client work, independent projects, and research in progress.",
       flagshipBadge: "FEATURED FLAGSHIP SYSTEM",
       intlProjectUAE: "UAE • INTERNATIONAL PROJECT",
       intlProjectOman: "OMAN • INTERNATIONAL PROJECT",
@@ -505,7 +505,7 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
       titlePart1: "CONNECT &",
       titlePart2: "LET'S BUILD",
       description:
-        "Have an enterprise system, API layer, or bespoke web platform to design and deliver? Reach out directly via WhatsApp, email, or schedule an architectural inquiry.",
+        "Have an enterprise system, API layer, or bespoke web platform to design and deliver? Reach out directly via WhatsApp, email, or send a project inquiry.",
       chatPrompt: "Quick Direct Message",
       chatSub: "Fastest response via WhatsApp",
       openWhatsApp: "Open WhatsApp Chat",
@@ -598,17 +598,15 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
         and: "متكاملة",
         apis: "APIs",
       },
-      description:
-        "هندسة وبناء تطبيقات الويب الإنتاجية، أنظمة الأعمال، الواجهات البرمجية، وأتمتة مسارات العمل من مرحلة المتطلبات حتى النشر الفعلي. متخصص في منصات ERP التشغيلية، وأنظمة CRM، وبوابات الإدارة والعملاء الآمنة.",
+      positioning: "مواقع الشركات والأنظمة والواجهات البرمجية",
+      personalStatement: "هدف واضح. تصميم مدروس. برمجيات عملية.",
+      description: "أصمم وأبني مواقع الشركات ومنصات إدارة الخدمات وواجهات برمجة التطبيقات، من تصميم الواجهات إلى النشر والصيانة المستمرة.",
       tags: [
-        { label: "مطور برمجيات" },
-        { label: "أتمتة العمليات ومسارات العمل" },
-        { label: "أنظمة تخطيط المؤسسات (ERP & CRM)" },
-        { label: "الواجهات البرمجية والتكامل (REST APIs)" },
-        { label: "قواعد البيانات ونماذج الصلاحيات (RBAC)" },
-        { label: "حلول برمجية معززة بالذكاء الاصطناعي" },
+        { label: "التطوير المتكامل" },
+        { label: "أنظمة الأعمال" },
+        { label: "الواجهات البرمجية والتكامل" },
       ],
-      exploreWork: "استعراض المشاريع",
+      exploreWork: "استعرض أعمالي",
       letsBuild: "لنبدأ العمل",
       scrollExplore: "استكشف",
     },
@@ -661,7 +659,7 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
       titlePart1: "كيف أحول الأفكار",
       titlePart2: "إلى أنظمة تشغيلية",
       description:
-        "منهجية تطوير منضبطة من 7 مراحل تضمن تسليماً قابلاً للتوقع، وبنية برمجية موثقة، وأنظمة قابلة للصيانة والتوسع.",
+        "منهجية تطوير منضبطة من 7 مراحل تدعم تسليماً واضحاً، وبنية برمجية موثقة، وأنظمة قابلة للصيانة والتوسع.",
       deliverablesLabel: "المخرجات الهندسية الرئيسية:",
       stages: [
         {
@@ -770,7 +768,7 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
       titlePart1: "أعمال ومشاريع",
       titlePart2: "مختارة",
       description:
-        "تطبيقات وأنظمة برمجية حقيقية في الإنتاج، بُنيت وفق بنية واضحة ومخططات بيانات معيارية وتسليم شامل من البداية حتى النهاية.",
+        "أعمال مختارة للعملاء ومشاريع مستقلة وأبحاث قيد التطوير.",
       flagshipBadge: "النظام المؤسسي الرئيسي",
       intlProjectUAE: "مشروع دولي • الإمارات",
       intlProjectOman: "مشروع دولي • سلطنة عُمان",
