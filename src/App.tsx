@@ -78,9 +78,9 @@ function PortfolioApp() {
           onOpenContact={handleOpenQuickContact}
         />
 
-        <SelectedWork />
         <PersonalIntro onExploreExperience={() => scrollToSection('experience')} onOpenContact={handleOpenQuickContact} />
         <ExperienceSection />
+        <SelectedWork />
         <StackSection />
         <PhilosophySection />
 

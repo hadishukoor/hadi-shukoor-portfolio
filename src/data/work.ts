@@ -55,8 +55,119 @@ export interface ProjectItem {
 
 export const SELECTED_PROJECTS: ProjectItem[] = [
   {
-    "id": "magnavolt-erp",
+    "id": "careerbridges",
     "number": "01",
+    "title": "CareerBridges",
+    "headline": "Career Services & Job Application Support Platform",
+    "category": "Full-Stack Web Application · Production Platform",
+    "role": "Technical & Platform Lead",
+    "status": "Live / Production",
+    "location": "India",
+    "countryBadge": "India",
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma ORM",
+      "PostgreSQL (Neon)",
+      "Railway",
+      "Cloudflare R2",
+      "Razorpay",
+      "Brevo"
+    ],
+    "summary": "CareerBridges is a career services platform providing professional CV assistance and job application support across India, GCC countries, and international markets—combining package checkout, structured CV and preference intake, private document storage, and an internal admin operations console.",
+    "detailedDescription": [
+      "CareerBridges is a career services platform that provides professional CV assistance and job application support. It enables customers to purchase service packages, manage their accounts, upload CV documents, and submit their job preferences through a structured customer workflow. Administrators review submissions and coordinate human-led operational execution.",
+      "As Technical & Platform Lead, I led the platform architecture, full-stack development, payment and email integrations, private document storage, role-based admin operations, technical SEO, and production deployment."
+    ],
+    "engineeringHighlights": [],
+    "link": "https://www.careerbridges.in",
+    "githubUrl": "https://github.com/hadishukoor/CareerBridges",
+    "statusNote": "Live production platform at careerbridges.in",
+    "caseStudySections": [
+      {
+        "title": "Platform overview & service model",
+        "points": [
+          "Public marketing site and customer platform offering three fixed-price service packages: CB IND, CB GCC, and CB Global.",
+          "Transparent pre-payment terms and no-refund acknowledgment before checkout, followed by structured post-purchase CV and job-preference intake.",
+          "Career services are executed by a human operations team—without automated job-application bots and without guaranteed job placements or interviews."
+        ]
+      },
+      {
+        "title": "Key platform features",
+        "points": [
+          "Customer registration, email verification, password reset, and account management.",
+          "Three regional service packages (CB IND, CB GCC, CB Global) with Razorpay payment integration, server-side signature verification, and webhook reconciliation.",
+          "Post-payment CV upload (PDF/DOCX) and job-preference submission workflow with draft lifecycle and customer revision support.",
+          "Administrative review and operations dashboard with three-role RBAC (SUPER_ADMIN, ADMIN_VIEWER, OPERATIONS), structured candidate summaries, and audit logging.",
+          "Private Cloudflare R2 CV document storage, Brevo transactional emails, and technical SEO (sitemap, robots.txt, JSON-LD structured data, and Google Search Console setup)."
+        ]
+      },
+      {
+        "title": "My role & technical leadership",
+        "points": [
+          "Led technical architecture and full-stack platform development as Technical & Platform Lead.",
+          "Designed and implemented customer workflows, administrative review and operations tools, database schema, and security boundaries.",
+          "Managed production infrastructure on Railway, Neon PostgreSQL migrations, Cloudflare R2 storage, Razorpay and Brevo integrations, technical SEO, testing, and release workflows."
+        ]
+      },
+      {
+        "title": "Architecture & security controls",
+        "points": [
+          "Next.js 16 App Router (React 19, TypeScript, Tailwind CSS) → Prisma ORM → PostgreSQL (Neon), deployed on Railway.",
+          "Argon2id password hashing and database-backed opaque customer and admin sessions.",
+          "Presigned private Cloudflare R2 uploads with server-side magic-byte and SHA-256 verification and authenticated server-streamed downloads (zero public CV URLs).",
+          "Idempotent Razorpay webhook processing, refund ledger tracking, and internal admin audit logs."
+        ]
+      },
+      {
+        "title": "Production readiness & verification",
+        "points": [
+          "Live in production at https://www.careerbridges.in with Neon PostgreSQL, private Cloudflare R2 bucket (r2.dev disabled), Razorpay Live integration, and Brevo transactional email.",
+          "Health liveness and database readiness endpoints (/api/health and /api/health?check=db) supporting container checks.",
+          "Automated test suites covering authentication, payments and refunds, CV intake, admin RBAC, email safeguards, security containment, and technical SEO."
+        ]
+      }
+    ],
+    "presentation": {
+      "fullTitle": "CareerBridges — Career Services & Job Application Support Platform",
+      "action": "View Case Study",
+      "websiteLabel": "Live Website",
+      "architectureTitle": "Platform architecture",
+      "architectureSteps": [
+        "Next.js 16 & React 19 (Public site, customer portal & admin console)",
+        "App Router APIs (Argon2id auth, RBAC, Razorpay webhooks & Brevo email)",
+        "Prisma ORM & PostgreSQL (Neon) + Private Cloudflare R2 CV Vault"
+      ],
+      "architectureNote": "Hosted on Railway · Live at careerbridges.in · Sitemap, robots.txt & JSON-LD structured data",
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Prisma ORM",
+        "PostgreSQL (Neon)",
+        "Railway",
+        "Cloudflare R2",
+        "Razorpay",
+        "Brevo"
+      ],
+      "links": [
+        {
+          "label": "Live Website",
+          "url": "https://www.careerbridges.in"
+        },
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/hadishukoor/CareerBridges"
+        }
+      ]
+    }
+  },
+  {
+    "id": "magnavolt-erp",
+    "number": "02",
     "title": "MAGNAVOLT",
     "headline": "Business Website & Service Management Platform",
     "category": "Client Project · Industrial Equipment & Technical Services",
@@ -169,7 +280,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     "id": "gem-bid-compliance",
-    "number": "02",
+    "number": "03",
     "title": "AI-Assisted Bid Compliance Platform",
     "headline": "",
     "category": "Upcoming Research & Design Project",
@@ -269,7 +380,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     "id": "dh-profiles",
-    "number": "03",
+    "number": "04",
     "headline": "",
     "location": "Oman",
     "countryBadge": "Oman · International Project",
@@ -337,7 +448,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     "id": "althaf-mattul",
-    "number": "04",
+    "number": "05",
     "headline": "",
     "location": "",
     "stack": [],
@@ -415,7 +526,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "sands-ppf",
-    number: "05",
+    number: "06",
     title: "SANDS PPF",
     headline: "Warranty & Operations Platform",
     category: "FULL STACK • CUSTOM WEB PLATFORM • WARRANTY & AUTOMATION",
@@ -466,7 +577,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "hera-lux",
-    number: "06",
+    number: "07",
     title: "HERA-LUX",
     headline: "MERN E-Commerce Platform",
     category: "INDEPENDENT PROJECT • E-COMMERCE • MERN ARCHITECTURE",
@@ -506,7 +617,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "compost-platform",
-    number: "07",
+    number: "08",
     title: "COMPOST PLATFORM",
     headline: "Service Marketplace Architecture",
     category: "INDEPENDENT PROJECT • SERVICE MARKETPLACE • FULL STACK",
@@ -540,8 +651,119 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
 
 export const SELECTED_PROJECTS_AR: ProjectItem[] = [
   {
-    "id": "magnavolt-erp",
+    "id": "careerbridges",
     "number": "01",
+    "title": "CareerBridges",
+    "headline": "منصة خدمات المسار المهني ودعم التقديم على الوظائف",
+    "category": "تطبيق ويب متكامل · منصة إنتاجية",
+    "role": "القائد التقني وتطوير المنصة",
+    "status": "مباشر / في الإنتاج",
+    "location": "الهند",
+    "countryBadge": "الهند",
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma ORM",
+      "PostgreSQL (Neon)",
+      "Railway",
+      "Cloudflare R2",
+      "Razorpay",
+      "Brevo"
+    ],
+    "summary": "CareerBridges هي منصة خدمات مهنية توفر المساعدة الاحترافية في السيرة الذاتية ودعم التقديم على الوظائف في الهند ودول الخليج والأسواق الدولية، وتجمع بين شراء الباقات وتقديم السيرة الذاتية وتفضيلات الوظائف والتخزين الخاص للملفات ولوحة عمليات إدارية داخلية.",
+    "detailedDescription": [
+      "CareerBridges هي منصة خدمات مهنية تقدم المساعدة الاحترافية في السيرة الذاتية ودعم التقديم على الوظائف. تتيح المنصة للعملاء شراء باقات الخدمة وإدارة حساباتهم ورفع مستندات السيرة الذاتية وإرسال تفضيلاتهم الوظيفية عبر مسار منظم، بينما يراجع المسؤولون الطلبات وينسقون التنفيذ التشغيلي بقيادة فريق بشري.",
+      "بصفتي القائد التقني وتطوير المنصة، قدت البنية التقنية والتطوير المتكامل وتكاملات الدفع والبريد الإلكتروني والتخزين الخاص للمستندات ولوحة العمليات الإدارية والتحسين التقني لمحركات البحث (SEO) والنشر للإنتاج."
+    ],
+    "engineeringHighlights": [],
+    "link": "https://www.careerbridges.in",
+    "githubUrl": "https://github.com/hadishukoor/CareerBridges",
+    "statusNote": "منصة منشورة وتعمل في الإنتاج على careerbridges.in",
+    "caseStudySections": [
+      {
+        "title": "نظرة عامة ونموذج الخدمة",
+        "points": [
+          "موقع تسويقي عام ومنصة عملاء تقدم ثلاث باقات خدمة بأسعار ثابتة: CB IND وCB GCC وCB Global.",
+          "عرض واضح للشروط وإقرار سياسة عدم الاسترداد قبل الدفع، يليه مسار منظم لرفع السيرة الذاتية وتحديد تفضيلات الوظائف بعد الدفع.",
+          "تُنفذ خدمات التقديم من قبل فريق عمليات بشري بالكامل، دون روبوتات تقديم آلي ودون وعود أو ضمانات بالوظائف أو المقابلات."
+        ]
+      },
+      {
+        "title": "الميزات الرئيسية للمنصة",
+        "points": [
+          "تسجيل العملاء والتحقق من البريد الإلكتروني وإعادة تعيين كلمة المرور وإدارة الحساب.",
+          "ثلاث باقات إقليمية (CB IND وCB GCC وCB Global) مع تكامل بوابة الدفع Razorpay والتحقق من التوقيع على الخادم ومعالجة webhooks.",
+          "مسار ما بعد الدفع لرفع السيرة الذاتية (PDF/DOCX) وتقديم تفضيلات الوظائف مع دعم تحديث البيانات وطلبات التعديل.",
+          "لوحة مراجعة وعمليات إدارية بصلاحيات ثلاثية الأدوار (SUPER_ADMIN وADMIN_VIEWER وOPERATIONS) وملخصات منظمة للمرشحين وسجل تدقيق.",
+          "تخزين خاص للسير الذاتية على Cloudflare R2 ورسائل معاملات عبر Brevo وتطبيق SEO التقني (sitemap وrobots.txt والبيانات المهيكلة JSON-LD وإعداد Google Search Console)."
+        ]
+      },
+      {
+        "title": "دوري والقيادة التقنية",
+        "points": [
+          "قيادة البنية التقنية والتطوير المتكامل للمنصة بصفتي القائد التقني وتطوير المنصة.",
+          "تصميم وتنفيذ مسارات عمل العملاء وأدوات المراجعة والعمليات الإدارية ومخطط قاعدة البيانات وضوابط الأمان.",
+          "إدارة البنية التحتية للإنتاج على Railway وترحيلات PostgreSQL (Neon) وتخزين Cloudflare R2 وتكاملات Razorpay وBrevo وSEO التقني والاختبارات والإصدارات."
+        ]
+      },
+      {
+        "title": "البنية التقنية وضوابط الأمان",
+        "points": [
+          "Next.js 16 App Router (React 19 وTypeScript وTailwind CSS) ← Prisma ORM ← PostgreSQL (Neon)، مستضاف على Railway.",
+          "تجزئة كلمات المرور باستخدام Argon2id وجلسات آمنة مخزنة في قاعدة البيانات للعملاء والمسؤولين.",
+          "رفع مباشر موقع مسبقاً إلى Cloudflare R2 مع التحقق من صيغة الملف وبصمة SHA-256 على الخادم وتنزيلات مصادق عليها عبر الخادم (دون روابط عامة للسير الذاتية).",
+          "معالجة idempotent لـ webhooks من Razorpay وسجل للاستردادات وسجل تدقيق للعمليات الإدارية."
+        ]
+      },
+      {
+        "title": "جاهزية الإنتاج والتحقق",
+        "points": [
+          "منصة عاملة في الإنتاج على https://www.careerbridges.in مع Neon PostgreSQL وحاوية Cloudflare R2 خاصة وبوابة Razorpay Live وبريد Brevo.",
+          "نقاط فحص صحة النظام وقاعدة البيانات (/api/health و/api/health?check=db) لمراقبة الحاوية.",
+          "مجموعات اختبارات آلية تغطي المصادقة والمدفوعات ورفع السير الذاتية وصلاحيات الإدارة وأمان البريد واحتواء الصلاحيات وSEO التقني."
+        ]
+      }
+    ],
+    "presentation": {
+      "fullTitle": "CareerBridges — منصة خدمات المسار المهني ودعم التقديم على الوظائف",
+      "action": "عرض دراسة الحالة",
+      "websiteLabel": "زيارة المنصة",
+      "architectureTitle": "بنية المنصة",
+      "architectureSteps": [
+        "Next.js 16 وReact 19 (الموقع العام وبوابة العملاء ولوحة الإدارة)",
+        "واجهات App Router البرمجية (مصادقة Argon2id وRBAC وRazorpay وBrevo)",
+        "Prisma ORM وPostgreSQL (Neon) + خزنة Cloudflare R2 الخاصة للسير الذاتية"
+      ],
+      "architectureNote": "مستضاف على Railway · يعمل على careerbridges.in · Sitemap وrobots.txt وبيانات JSON-LD المهيكلة",
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Prisma ORM",
+        "PostgreSQL (Neon)",
+        "Railway",
+        "Cloudflare R2",
+        "Razorpay",
+        "Brevo"
+      ],
+      "links": [
+        {
+          "label": "زيارة المنصة",
+          "url": "https://www.careerbridges.in"
+        },
+        {
+          "label": "مستودع GitHub",
+          "url": "https://github.com/hadishukoor/CareerBridges"
+        }
+      ]
+    }
+  },
+  {
+    "id": "magnavolt-erp",
+    "number": "02",
     "title": "MAGNAVOLT",
     "headline": "موقع الشركة ومنصة إدارة الخدمات",
     "category": "مشروع عميل · معدات صناعية وخدمات فنية",
@@ -654,7 +876,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
   },
   {
     "id": "gem-bid-compliance",
-    "number": "02",
+    "number": "03",
     "title": "منصة مساعدة بالذكاء الاصطناعي لمراجعة مطابقة العطاءات",
     "headline": "",
     "category": "مشروع بحث وتصميم قادم",
@@ -754,7 +976,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
   },
   {
     "id": "dh-profiles",
-    "number": "03",
+    "number": "04",
     "headline": "",
     "location": "عُمان",
     "countryBadge": "عُمان · مشروع دولي",
@@ -822,7 +1044,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
   },
   {
     "id": "althaf-mattul",
-    "number": "04",
+    "number": "05",
     "headline": "",
     "location": "",
     "stack": [],
@@ -900,7 +1122,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
   },
   {
     id: "sands-ppf",
-    number: "05",
+    number: "06",
     title: "SANDS PPF",
     headline: "منصة التحقق من الضمان وإدارة العمليات",
     category: "تطوير شامل • منصة ويب مخصصة • إدارة الضمان والأتمتة",
@@ -951,7 +1173,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
   },
   {
     id: "hera-lux",
-    number: "06",
+    number: "07",
     title: "HERA-LUX",
     headline: "منصة تجارة إلكترونية متكاملة (MERN)",
     category: "مشروع مستقل • تجارة إلكترونية • بنية MERN",
@@ -991,7 +1213,7 @@ export const SELECTED_PROJECTS_AR: ProjectItem[] = [
   },
   {
     id: "compost-platform",
-    number: "07",
+    number: "08",
     title: "COMPOST PLATFORM",
     headline: "منصة سوق خدمات ثنائي الأطراف",
     category: "مشروع مستقل • سوق خدمات • تطوير شامل",

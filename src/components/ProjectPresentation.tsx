@@ -1,5 +1,7 @@
+import { CareerBridgesCollage } from './CareerBridgesCollage';
 import { MagnavoltCollage } from './MagnavoltCollage';
 import React, { lazy, Suspense } from 'react';
+const CareerBridgesGallery = lazy(() => import('./CareerBridgesGallery').then(module => ({ default: module.CareerBridgesGallery })));
 const MagnavoltGallery = lazy(() => import('./MagnavoltGallery').then(module => ({ default: module.MagnavoltGallery })));
 import { ArrowUpRight } from 'lucide-react';
 import { ProjectItem } from '../data/work';
@@ -61,19 +63,22 @@ export const ProjectCard: React.FC<{ project: ProjectItem; onOpen: () => void; f
   const ar = language === 'ar';
   const content = project.presentation!;
   const magnavolt = project.id === 'magnavolt-erp';
+  const careerbridges = project.id === 'careerbridges';
+  const hasCollage = magnavolt || careerbridges;
   return (
-    <article className={`min-w-0 rounded-3xl bg-[#ede6df] border ${featured ? 'border-2 border-[#248a61]/30' : 'border-[#248a61]/25'} p-6 sm:p-8 ${featured && !magnavolt ? 'md:p-12' : ''} font-poppins shadow-sm`}>
-      <div className={`flex flex-wrap items-start gap-3 ${magnavolt ? 'mb-3' : 'mb-5'}`}>
+    <article className={`min-w-0 rounded-3xl bg-[#ede6df] border ${featured ? 'border-2 border-[#248a61]/30' : 'border-[#248a61]/25'} p-6 sm:p-8 ${featured && !hasCollage ? 'md:p-12' : ''} font-poppins shadow-sm`}>
+      <div className={`flex flex-wrap items-start gap-3 ${hasCollage ? 'mb-3' : 'mb-5'}`}>
         <span className="rounded-full bg-[#248a61] text-white px-3 py-1 text-xs leading-relaxed font-semibold">{project.status}</span>
         <span className="text-xs leading-relaxed text-[#363636]/75">{project.category}</span>
         <LocationBadge project={project} />
       </div>
-      <div className={featured && !magnavolt ? 'grid lg:grid-cols-2 gap-8 items-start' : 'space-y-5'}>
+      <div className={featured && !hasCollage ? 'grid lg:grid-cols-2 gap-8 items-start' : 'space-y-5'}>
         <div className="min-w-0 space-y-4">
           {!featured && <WebsitePreview project={project} onOpen={onOpen} />}
           <BrandVisual project={project} />
           <h3 className="font-barlow text-3xl sm:text-4xl font-black leading-tight break-words text-[#363636]">{project.title}</h3>
           {project.headline && <p className="text-lg font-semibold leading-snug text-[#248a61]">{project.headline}</p>}
+          {careerbridges && <CareerBridgesCollage />}
           {magnavolt && <MagnavoltCollage />}
           <p className="text-sm font-semibold leading-relaxed text-[#363636]">{project.role}</p>
           {content.secondaryStatus && <p className="text-sm text-[#248a61] font-semibold">{content.secondaryStatus}</p>}
@@ -86,10 +91,11 @@ export const ProjectCard: React.FC<{ project: ProjectItem; onOpen: () => void; f
           </div>}
           <div className="flex flex-wrap gap-3 pt-2">
             {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className={`${actionClass} bg-[#363636] text-white hover:bg-[#248a61]`}>{content.websiteLabel || (ar ? 'زيارة الموقع' : 'View Website')}<ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" /></a>}
-            <button id={project.id === 'magnavolt-erp' ? 'magnavolt-case-study-btn' : project.id === 'gem-bid-compliance' ? 'gem-project-concept-btn' : `${project.id}-project-btn`} onClick={onOpen} className={`${actionClass} bg-[#248a61] text-white hover:bg-[#1b6a4a] cursor-pointer`}>{content.action}</button>
+            {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={`${actionClass} border border-[#363636]/25 text-[#363636] hover:border-[#248a61] hover:text-[#248a61] bg-white/40`}><span>GitHub</span><ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" /></a>}
+            <button id={project.id === 'careerbridges' ? 'careerbridges-case-study-btn' : project.id === 'magnavolt-erp' ? 'magnavolt-case-study-btn' : project.id === 'gem-bid-compliance' ? 'gem-project-concept-btn' : `${project.id}-project-btn`} onClick={onOpen} className={`${actionClass} bg-[#248a61] text-white hover:bg-[#1b6a4a] cursor-pointer`}>{content.action}</button>
           </div>
         </div>
-        {featured && !magnavolt && <div className="min-w-0 space-y-5"><WebsitePreview project={project} onOpen={onOpen} /><Architecture project={project} /></div>}
+        {featured && !hasCollage && <div className="min-w-0 space-y-5"><WebsitePreview project={project} onOpen={onOpen} /><Architecture project={project} /></div>}
       </div>
     </article>
   );
@@ -113,6 +119,7 @@ export function ProjectDetails({ project }: { project: ProjectItem }) {
         {project.detailedDescription.map(text => <p key={text} className="text-sm sm:text-base leading-relaxed">{text}</p>)}
       </section>
       <BrandVisual project={project} />
+      {project.id === 'careerbridges' && <Suspense fallback={<p role="status">{ar ? 'تحميل الصور…' : 'Loading screenshots…'}</p>}><CareerBridgesGallery /></Suspense>}
       {project.id === 'magnavolt-erp' && <><WebsitePreview project={project} /><Suspense fallback={<p role="status">{ar ? 'تحميل الصور…' : 'Loading screenshots…'}</p>}><MagnavoltGallery /></Suspense></>}
       <div className="divide-y divide-[#363636]/15 border-y border-[#363636]/15">
         {project.caseStudySections?.map((section, index) => content.compactSections ? (

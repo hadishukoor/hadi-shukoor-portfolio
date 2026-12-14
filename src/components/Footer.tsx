@@ -125,14 +125,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenContact }) => 
                 </a>
               </li>
               <li>
-                <a href="#work"
-                  onClick={event => { event.preventDefault(); onNavigate('work'); }}
-                  className="hover:text-[#248a61] transition-colors cursor-pointer"
-                >
-                  {t.nav.work}
-                </a>
-              </li>
-              <li>
                 <a href="#experience"
                   onClick={event => { event.preventDefault(); onNavigate('experience'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
@@ -141,11 +133,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenContact }) => 
                 </a>
               </li>
               <li>
-                <a href="#philosophy"
-                  onClick={event => { event.preventDefault(); onNavigate('workflow'); }}
+                <a href="#work"
+                  onClick={event => { event.preventDefault(); onNavigate('work'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
-                  {t.nav.workflow}
+                  {t.nav.work}
+                </a>
+              </li>
+              <li>
+                <a href="#stack"
+                  onClick={event => { event.preventDefault(); onNavigate('stack'); }}
+                  className="hover:text-[#248a61] transition-colors cursor-pointer"
+                >
+                  {t.nav.stack}
                 </a>
               </li>
               <li>
@@ -157,11 +157,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenContact }) => 
                 </a>
               </li>
               <li>
-                <a href="#stack"
-                  onClick={event => { event.preventDefault(); onNavigate('stack'); }}
+                <a href="#philosophy"
+                  onClick={event => { event.preventDefault(); onNavigate('workflow'); }}
                   className="hover:text-[#248a61] transition-colors cursor-pointer"
                 >
-                  {t.nav.stack}
+                  {t.nav.workflow}
                 </a>
               </li>
               <li>

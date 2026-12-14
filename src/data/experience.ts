@@ -8,6 +8,13 @@ export interface ExperienceItem {
   location: string;
   intlBadge?: string;
   current: boolean;
+  url?: string;
+  logo?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
   overview: string;
   responsibilities: string[];
   technologies: string[];
@@ -24,33 +31,45 @@ export interface EducationItem {
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: "magnavolt",
+    id: "careerbridges",
     number: "01",
-    period: "Aug 2026 – Present",
-    role: "Sole Full-Stack Developer",
-    company: "MAGNAVOLT Technical Services L.L.C - S.P.C",
+    period: "Current",
+    role: "Technical & Platform Lead",
+    company: "CareerBridges",
     type: "Contract",
-    location: "Remote (UAE Engineering Services)",
-    intlBadge: "UAE • TECHNICAL ENGINEERING SERVICES",
+    location: "Remote (India · GCC · International)",
+    intlBadge: "INDIA • GCC • INTERNATIONAL",
     current: true,
-    overview: "I designed, developed and deployed MAGNAVOLT’s public website and service-management platform as the sole full-stack developer, and continue to maintain it.",
+    url: "https://www.careerbridges.in",
+    logo: {
+      src: "/projects/careerbridges/logo-horizontal-light.svg",
+      alt: "CareerBridges official logo",
+      width: 452,
+      height: 128
+    },
+    overview:
+      "Leading the technical direction and platform development of CareerBridges, a career services platform providing CV assistance and job application support to customers across India, GCC countries, and international markets.",
     responsibilities: [
-      "Created the original application design and codebase as the sole developer, deployed the project and continue to maintain it.",
-      "Refined responsive administration and mobile-oriented technician interfaces, customer/company synchronization, staff lifecycle safeguards and authentication sessions.",
-      "Improved QuestPDF generation by embedding branding assets, avoiding dependencies on developer-machine file paths.",
-      "Enforced server-side business rules and financial calculations, preserved operational history and improved session lifecycle handling."
-],
+      "Leading technical architecture and platform development.",
+      "Designing and implementing full-stack application features.",
+      "Managing production infrastructure, deployment, and release workflows.",
+      "Integrating payment processing and transactional email services.",
+      "Implementing secure authentication, customer workflows, and administrative operations.",
+      "Managing database architecture, private document storage, and access controls.",
+      "Overseeing technical SEO, website performance, and production readiness.",
+      "Coordinating platform reliability, testing, and operational improvements."
+    ],
     technologies: [
-      "React",
+      "Next.js 16",
+      "React 19",
       "TypeScript",
-      "ASP.NET Core",
-      "C#",
-      "MySQL",
-      "Entity Framework Core",
-      "REST APIs",
-      "QuestPDF",
-      "JWT Auth",
-      "Docker"
+      "Tailwind CSS",
+      "Prisma ORM",
+      "PostgreSQL (Neon)",
+      "Railway",
+      "Cloudflare R2",
+      "Razorpay",
+      "Brevo"
     ]
   },
   {
@@ -86,33 +105,45 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const EXPERIENCES_AR: ExperienceItem[] = [
   {
-    id: "magnavolt",
+    id: "careerbridges",
     number: "01",
-    period: "أغسطس 2026 – حتى الآن",
-    role: "المطور الوحيد للمشروع (Full Stack)",
-    company: "ماجنافولت للخدمات الفنية (MAGNAVOLT Technical Services L.L.C - S.P.C)",
+    period: "حالياً",
+    role: "القائد التقني وتطوير المنصة",
+    company: "CareerBridges",
     type: "عقد عمل تجاري",
-    location: "عن بُعد (خدمات هندسية وتقنية — الإمارات)",
-    intlBadge: "الإمارات • خدمات هندسية وتقنية",
+    location: "عن بُعد (الهند · الخليج · دولي)",
+    intlBadge: "الهند • الخليج • أسواق دولية",
     current: true,
-    overview: "صممت وطورت ونشرت موقع MAGNAVOLT العام ومنصة إدارة الخدمات بصفتي المطور الوحيد للمشروع، وأواصل صيانته.",
+    url: "https://www.careerbridges.in",
+    logo: {
+      src: "/projects/careerbridges/logo-horizontal-light.svg",
+      alt: "الشعار الرسمي لمنصة CareerBridges",
+      width: 452,
+      height: 128
+    },
+    overview:
+      "قيادة التوجه التقني وتطوير منصة CareerBridges، وهي منصة خدمات مهنية تقدم المساعدة في السيرة الذاتية ودعم التقديم على الوظائف للعملاء في الهند ودول الخليج والأسواق الدولية.",
     responsibilities: [
-      "أنشأت التصميم الأصلي والكود البرمجي للمشروع بالكامل بصفتي المطور الوحيد، وتوليت النشر وأواصل الصيانة.",
-      "حسّنت واجهات الإدارة المتجاوبة ومهام الفنيين على الجوال، ومزامنة سجلات العملاء والشركات، وضوابط إدارة الموظفين وجلسات المصادقة.",
-      "حسّنت توليد مستندات QuestPDF بتضمين أصول الهوية البصرية، لإزالة الاعتماد على مسارات ملفات جهاز المطور.",
-      "فرض قواعد العمل والحسابات المالية في الخادم، وحماية السجل التشغيلي، وإدارة دورة حياة الجلسات."
-],
+      "قيادة البنية التقنية وتطوير المنصة.",
+      "تصميم وتنفيذ ميزات التطبيق المتكاملة (Full-Stack).",
+      "إدارة البنية التحتية للإنتاج وسير عمل النشر والإصدارات.",
+      "دمج معالجة المدفوعات وخدمات البريد الإلكتروني للمعاملات.",
+      "تطبيق المصادقة الآمنة ومسارات عمل العملاء والعمليات الإدارية.",
+      "إدارة بنية قاعدة البيانات والتخزين الخاص للمستندات وضوابط الوصول.",
+      "الإشراف على التحسين التقني لمحركات البحث (SEO) وأداء الموقع وجاهزية الإنتاج.",
+      "تنسيق موثوقية المنصة والاختبارات والتحسينات التشغيلية."
+    ],
     technologies: [
-      "React",
+      "Next.js 16",
+      "React 19",
       "TypeScript",
-      "ASP.NET Core",
-      "C#",
-      "MySQL",
-      "Entity Framework Core",
-      "REST APIs",
-      "QuestPDF",
-      "JWT Auth",
-      "Docker"
+      "Tailwind CSS",
+      "Prisma ORM",
+      "PostgreSQL (Neon)",
+      "Railway",
+      "Cloudflare R2",
+      "Razorpay",
+      "Brevo"
     ]
   },
   {

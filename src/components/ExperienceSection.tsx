@@ -1,7 +1,7 @@
 import React from 'react';
 import { getExperiences, getEducation } from '../data/experience';
 import { useLanguage } from '../context/LanguageContext';
-import { GraduationCap, CheckCircle2, Calendar, MapPin, Globe } from 'lucide-react';
+import { GraduationCap, CheckCircle2, Calendar, MapPin, ArrowUpRight } from 'lucide-react';
 
 export const ExperienceSection: React.FC = () => {
   const { language, t } = useLanguage();
@@ -35,16 +35,20 @@ export const ExperienceSection: React.FC = () => {
           {experiences.map((exp) => (
             <div
               key={exp.id}
-              className="group relative bg-[#ede6df] border border-[#363636]/10 hover:border-[#248a61]/50 rounded-3xl p-6 sm:p-8 md:p-10 transition-all duration-300 shadow-xs"
+              className={`group relative bg-[#ede6df] rounded-3xl p-6 sm:p-8 md:p-10 transition-all duration-300 ${
+                exp.id === 'careerbridges'
+                  ? 'border-2 border-[#248a61]/35 hover:border-[#248a61]/60 shadow-sm'
+                  : 'border border-[#363636]/10 hover:border-[#248a61]/50 shadow-xs'
+              }`}
             >
               {/* Number watermark in top corner */}
               <div className="absolute top-6 right-8 rtl:right-auto rtl:left-8 font-barlow font-black text-4xl sm:text-5xl text-[#363636]/10 group-hover:text-[#248a61]/20 transition-colors select-none pointer-events-none">
                 {exp.number}
               </div>
 
-              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-6">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2.5 mb-2">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-6 pe-14 sm:pe-16">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <span className="px-3 py-1 rounded-full bg-[#248a61] text-white text-xs font-poppins font-semibold uppercase tracking-wider">
                       {exp.type}
                     </span>
@@ -57,12 +61,6 @@ export const ExperienceSection: React.FC = () => {
                       </span>
                     )}
 
-                    {exp.id === 'magnavolt' && !exp.intlBadge && (
-                      <span className="px-3 py-1 rounded-full bg-[#363636] text-[#ede6df] text-xs font-poppins font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#248a61] animate-pulse" />
-                        {t.experience.activeContract}
-                      </span>
-                    )}
                     {exp.id === 'freelancing' && (
                       <span className="px-3 py-1 rounded-full bg-[#363636] text-[#ede6df] text-xs font-poppins font-semibold uppercase tracking-wider flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#248a61] animate-pulse" />
@@ -70,22 +68,52 @@ export const ExperienceSection: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-barlow font-black text-[#363636] uppercase tracking-tight">
-                    {exp.role}{' '}
-                    <span className="text-[#248a61]">
-                      {exp.id === 'freelancing' ? `/ ${exp.company}` : `@ ${exp.company}`}
-                    </span>
-                  </h3>
+
+                  <div className="flex flex-wrap items-center gap-4">
+                    {exp.logo && (
+                      <div className="bg-white border border-[#363636]/10 rounded-xl px-3.5 py-2 inline-flex items-center shadow-2xs shrink-0">
+                        <img
+                          src={exp.logo.src}
+                          width={exp.logo.width}
+                          height={exp.logo.height}
+                          alt={exp.logo.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-7 sm:h-8 w-auto object-contain select-none"
+                        />
+                      </div>
+                    )}
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-barlow font-black text-[#363636] uppercase tracking-tight">
+                      {exp.role}{' '}
+                      <span className="text-[#248a61]">
+                        {exp.id === 'freelancing' ? `/ ${exp.company}` : `@ ${exp.company}`}
+                      </span>
+                    </h3>
+                  </div>
+
+                  {exp.url && (
+                    <div>
+                      <a
+                        href={exp.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-poppins font-semibold text-[#1b6a4a] hover:text-[#248a61] underline underline-offset-4 transition-colors"
+                      >
+                        <bdi dir="ltr">careerbridges.in</bdi>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </a>
+                    </div>
+                  )}
                 </div>
 
-                <div className="flex items-center gap-4 text-xs font-poppins text-[#363636]/70 uppercase tracking-wider">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-poppins text-[#363636]/70 uppercase tracking-wider shrink-0">
                   <span className="flex items-center gap-1.5 font-semibold text-[#363636]">
-                    <Calendar className="w-4 h-4 text-[#248a61]" />
+                    <Calendar className="w-4 h-4 text-[#248a61] shrink-0" />
                     {exp.period}
                   </span>
-                  <span>•</span>
+                  <span aria-hidden="true">•</span>
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#248a61]" />
+                    <MapPin className="w-4 h-4 text-[#248a61] shrink-0" />
                     {exp.location}
                   </span>
                 </div>
