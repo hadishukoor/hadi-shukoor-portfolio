@@ -51,7 +51,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         if (metaDesc) {
           metaDesc.setAttribute(
             'content',
-            'مطور برمجيات يبني تطبيقات ويب إنتاجية، واجهات برمجية REST APIs، منصات ERP وCRM للأعمال، وأتمتة مسارات العمل مع خبرة مشاريع دولية.'
+            'أطور تطبيقات متكاملة وأنظمة برمجية، مستنداً إلى أساس أكاديمي في علوم الحاسوب وخبرة عملية في DevOps والبنية التحتية.'
           );
         }
         const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -62,7 +62,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         if (ogDesc) {
           ogDesc.setAttribute(
             'content',
-            'مطور برمجيات يبني تطبيقات ويب إنتاجية، واجهات برمجية REST APIs، منصات ERP وCRM للأعمال، وأتمتة مسارات العمل مع خبرة مشاريع دولية.'
+            'أطور تطبيقات متكاملة وأنظمة برمجية، مستنداً إلى أساس أكاديمي في علوم الحاسوب وخبرة عملية في DevOps والبنية التحتية.'
           );
         }
       } else {
@@ -71,7 +71,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         if (metaDesc) {
           metaDesc.setAttribute(
             'content',
-            'Software Developer building production web applications, REST APIs, business software, ERP/CRM platforms, and workflow automation.'
+            'Building full-stack applications and software systems, with a foundation in computer science and hands-on experience in DevOps and infrastructure.'
           );
         }
         const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -82,7 +82,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         if (ogDesc) {
           ogDesc.setAttribute(
             'content',
-            'Software Developer building production web applications, REST APIs, business software, ERP/CRM platforms, and workflow automation.'
+            'Building full-stack applications and software systems, with a foundation in computer science and hands-on experience in DevOps and infrastructure.'
           );
         }
       }

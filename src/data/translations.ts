@@ -391,8 +391,8 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
       bioHeading: "A SOFTWARE DEVELOPER WHO BUILDS SYSTEMS.",
       bioParagraphs: [
         "I am Mohammad Hadi Shukoor, a Software Developer based in Kannur, Kerala, India.",
-        "I build web applications, APIs, database-backed systems, and business workflows.",
-        "I enjoy taking a requirement, understanding the underlying problem, designing the system, building it, debugging it, and getting it deployed.",
+        "I build web applications, backend systems, APIs, and database-driven software.",
+        "Alongside my development work, I continue strengthening my computer science fundamentals and developing practical knowledge of DevOps and infrastructure.",
       ],
       viewExperience: "View Experience",
       getInTouch: "Get In Touch",
@@ -737,9 +737,9 @@ export const translations: Record<'en' | 'ar', TranslationContent> = {
       ],
       bioHeading: "مطور برمجيات يبني أنظمة تشغيلية حقيقية.",
       bioParagraphs: [
-        "أنا محمد هادي شكور، مطور برمجيات (Software Developer) مقيم في كانور، كيرالا، الهند.",
-        "أقوم بتصميم وتطوير تطبيقات الويب، واجهات برمجة التطبيقات (REST APIs)، الأنظمة المعتمدة على قواعد البيانات، ومسارات العمل التشغيلية للشركات.",
-        "أستمتع بدراسة المتطلبات التجارية، واستيعاب جوهر المشكلة، ثم تصميم النظام وبنائه وتصحيحه ونشره في بيئة الإنتاج بثقة وكفاءة.",
+        "أنا محمد هادي شكور، مطور برمجيات مقيم في كانور، كيرالا، الهند.",
+        "أعمل على تطوير تطبيقات الويب والأنظمة الخلفية وواجهات برمجة التطبيقات والبرمجيات المعتمدة على قواعد البيانات.",
+        "وإلى جانب عملي في تطوير البرمجيات، أواصل تعزيز معرفتي بأساسيات علوم الحاسوب واكتساب الخبرة العملية في مجال DevOps والبنية التحتية.",
       ],
       viewExperience: "استعراض الخبرة العملية",
       getInTouch: "تواصل معي مباشرة",

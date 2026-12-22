@@ -76,7 +76,7 @@ export const PROFILE: ProfileInfo = {
   phone: "+91 9656165141",
   linkedin: "https://www.linkedin.com/in/hadishukoor111/",
   website: "https://hadishukoor.com",
-  tagline: "Building production web applications, APIs, business systems, and workflow automation from idea to deployment.",
+  tagline: "Building full-stack applications and software systems, with a foundation in computer science and hands-on experience in DevOps and infrastructure.",
   // Centralized asset reference for personal monogram logo mark
   brandLogo: "/images/logo.png",
   // Centralized asset reference for personal portrait photograph
@@ -91,8 +91,8 @@ export const PROFILE: ProfileInfo = {
     heading: "A SOFTWARE DEVELOPER WHO BUILDS SYSTEMS.",
     paragraphs: [
       "I am Mohammad Hadi Shukoor, a Software Developer based in Kannur, Kerala, India.",
-      "I build web applications, APIs, database-backed systems, and business workflows.",
-      "I enjoy taking a requirement, understanding the underlying problem, designing the system, building it, debugging it, and getting it deployed."
+      "I build web applications, backend systems, APIs, and database-driven software.",
+      "Alongside my development work, I continue strengthening my computer science fundamentals and developing practical knowledge of DevOps and infrastructure."
     ]
   }
 };

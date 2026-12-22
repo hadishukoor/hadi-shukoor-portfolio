@@ -73,7 +73,7 @@ export const ENGINEERING_TERRITORIES: TerritoryCard[] = [
     tagline: "Linux environments, containerization, production rollout",
     description:
       "Treating deployment as a core facet of software engineering rather than an afterthought. Packaging systems into Docker containers and managing reliable cloud and Linux runtime environments.",
-    technologies: ["Docker", "Linux", "Git", "GitHub Actions", "Environment Configuration"],
+    technologies: ["DOCKER", "LINUX", "Git", "GitHub Actions", "Environment Configuration"],
     principles: ["Reproducible builds", "Zero credential leaks", "Graceful shutdown", "Health checks"]
   }
 ];
@@ -142,7 +142,7 @@ export const ENGINEERING_TERRITORIES_AR: TerritoryCard[] = [
     tagline: "بيئات Linux، تجهيز الحاويات، والإطلاق الإنتاجي الموثوق",
     description:
       "التعامل مع النشر كجزء أساسي من هندسة البرمجيات. حزم الأنظمة داخل حاويات Docker وإدارة بيئات التشغيل السحابي على خوادم Linux بكفاءة واستقرار.",
-    technologies: ["Docker", "Linux", "Git", "GitHub Actions", "تهيئة بيئات التشغيل"],
+    technologies: ["DOCKER", "LINUX", "Git", "GitHub Actions", "تهيئة بيئات التشغيل"],
     principles: ["بناء بيئي قابل للتكرار", "حماية تامة من تسريب الأسرار", "إيقاف تشغيل انسيابي", "فحوصات استمرارية الخدمة"]
   }
 ];

@@ -1,150 +1,299 @@
 import { Language } from '../context/LanguageContext';
+import type { TechLogoKey } from '../components/TechLogo';
 
 export interface SkillItem {
   name: string;
-  level: string;
+  level?: string;
+  isProductionLevel?: boolean;
+  detail?: string;
+  logos?: TechLogoKey[];
 }
 
 export interface SkillCategory {
   title: string;
   description: string;
+  footerLabel: string;
   skills: SkillItem[];
 }
 
 export const SKILL_CATEGORIES_EN: SkillCategory[] = [
   {
-    title: "FRONTEND ARCHITECTURE",
-    description: "Reactive component design, state predictability, and fluid interfaces.",
+    title: "FRONTEND DEVELOPMENT",
+    description:
+      "Building responsive, accessible, and maintainable user interfaces using modern JavaScript frameworks and component-based development.",
+    footerLabel: "Production & UI Architecture",
     skills: [
-      { name: "React.js / Next.js", level: "Production" },
-      { name: "TypeScript (Strict)", level: "Advanced" },
-      { name: "Tailwind CSS", level: "Advanced" },
-      { name: "Bilingual EN/AR (RTL/LTR)", level: "Production" },
-      { name: "State Machines & Context", level: "Advanced" }
+      { name: "React.js", level: "Production", isProductionLevel: true, logos: ["react"] },
+      { name: "Next.js", level: "Production", isProductionLevel: true, logos: ["nextjs"] },
+      { name: "JavaScript", level: "Working Knowledge", logos: ["javascript"] },
+      { name: "TypeScript", level: "Production", isProductionLevel: true, logos: ["typescript"] },
+      { name: "HTML5", level: "Production", isProductionLevel: true, logos: ["html5"] },
+      { name: "CSS3", level: "Working Knowledge", logos: ["css"] },
+      { name: "Tailwind CSS", level: "Production", isProductionLevel: true, logos: ["tailwind"] },
+      { name: "Responsive Web Design", level: "Production", isProductionLevel: true },
+      { name: "State Management", level: "Working Knowledge" }
     ]
   },
   {
-    title: "BACKEND & MICROSERVICES",
-    description: "Robust REST services, data contracts, and domain business rules.",
+    title: "BACKEND DEVELOPMENT",
+    description:
+      "Developing server-side applications, REST APIs, application logic, and backend services using modern development frameworks.",
+    footerLabel: "Production & API Services",
     skills: [
-      { name: "Node.js & Express.js", level: "Production" },
-      { name: "ASP.NET Core (C#)", level: "Production" },
-      { name: "Python / Django", level: "Advanced" },
-      { name: "RESTful API Design", level: "Advanced" },
-      { name: "QuestPDF Document Engine", level: "Production" }
+      { name: "Node.js", level: "Production", isProductionLevel: true, logos: ["nodejs"] },
+      { name: "Express.js", level: "Hands-On", logos: ["express"] },
+      { name: "Python", level: "Working Knowledge", logos: ["python"] },
+      { name: "Django", level: "Working Knowledge", logos: ["django"] },
+      { name: "ASP.NET Core", level: "Production", isProductionLevel: true, logos: ["dotnet"] },
+      { name: "C#", level: "Production", isProductionLevel: true },
+      { name: "REST API Development", level: "Production", isProductionLevel: true },
+      { name: "Entity Framework Core", level: "Production", isProductionLevel: true },
+      { name: "API Integration", level: "Production", isProductionLevel: true }
     ]
   },
   {
-    title: "DATABASE & PERSISTENCE",
-    description: "Relational normalization, indexing, and scalable schema models.",
+    title: "DATABASES & DATA MANAGEMENT",
+    description:
+      "Working with relational and document databases, designing structured data models, and implementing reliable data persistence.",
+    footerLabel: "Schema & Data Persistence",
     skills: [
-      { name: "MySQL / Relational", level: "Production" },
-      { name: "MongoDB / Document", level: "Advanced" },
-      { name: "Database Normalization", level: "Advanced" },
-      { name: "Query Optimization", level: "Proficient" },
-      { name: "Entity Framework Core", level: "Production" }
+      { name: "MySQL", level: "Production", isProductionLevel: true, logos: ["mysql"] },
+      { name: "PostgreSQL", level: "Production", isProductionLevel: true, logos: ["postgresql"] },
+      { name: "MongoDB", level: "Hands-On", logos: ["mongodb"] },
+      { name: "SQLite", level: "Working Knowledge", logos: ["sqlite"] },
+      { name: "Database Design", level: "Production", isProductionLevel: true },
+      { name: "Relational Data Modelling", level: "Production", isProductionLevel: true },
+      { name: "Database Normalization", level: "Working Knowledge" },
+      { name: "ORM", level: "Production", isProductionLevel: true },
+      { name: "Query Optimization", level: "Working Knowledge" }
     ]
   },
   {
     title: "SECURITY & AUTHENTICATION",
-    description: "Zero-trust session control, payload sanitization, and access safety.",
+    description:
+      "Implementing application security mechanisms, authentication, authorization, and controlled access to application resources.",
+    footerLabel: "Access & Perimeter Controls",
     skills: [
-      { name: "JWT Token Lifecycle", level: "Production" },
-      { name: "RBAC (Multi-Tier Roles)", level: "Production" },
-      { name: "Password Hashing (BCrypt)", level: "Production" },
-      { name: "CORS & Request Filtering", level: "Advanced" },
-      { name: "Audit Trail Logging", level: "Production" }
+      { name: "JWT Authentication", level: "Production", isProductionLevel: true, logos: ["jwt"] },
+      { name: "Role-Based Access Control (RBAC)", level: "Production", isProductionLevel: true },
+      { name: "Password Hashing", level: "Production", isProductionLevel: true },
+      { name: "CORS", level: "Production", isProductionLevel: true },
+      { name: "Request Validation", level: "Production", isProductionLevel: true },
+      { name: "Authentication & Authorization", level: "Production", isProductionLevel: true },
+      { name: "Secure API Practices", level: "Production", isProductionLevel: true }
     ]
   },
   {
-    title: "INTERNATIONAL & BILINGUAL",
-    description: "Global delivery expertise across GCC markets (UAE, Oman) and bidirectional UX.",
+    title: "DEVOPS & INFRASTRUCTURE",
+    description:
+      "Understanding application deployment, infrastructure configuration, containerization, automation, and monitoring through practical DevOps workflows.",
+    footerLabel: "Hands-On & Infrastructure",
     skills: [
-      { name: "RTL / LTR Bi-Directional UI", level: "Production" },
-      { name: "Modern Standard Arabic Localization", level: "Production" },
-      { name: "UAE and Oman project experience", level: "Experience" },
-      { name: "Multi-Currency & VAT Compliance", level: "Production" },
-      { name: "International Client Delivery", level: "Active" }
+      {
+        name: "Linux",
+        detail: "Operating System Administration",
+        level: "Hands-On",
+        logos: ["linux"]
+      },
+      {
+        name: "Virtualization",
+        detail: "Virtual Machine Environments",
+        level: "Hands-On"
+      },
+      {
+        name: "Docker",
+        detail: "Containerization",
+        level: "Working Knowledge",
+        logos: ["docker"]
+      },
+      {
+        name: "Terraform",
+        detail: "Infrastructure as Code",
+        level: "Practised",
+        logos: ["terraform"]
+      },
+      {
+        name: "Ansible",
+        detail: "Configuration Management and Automation",
+        level: "Practised",
+        logos: ["ansible"]
+      },
+      {
+        name: "Puppet",
+        detail: "Configuration Management",
+        level: "Practised",
+        logos: ["puppet"]
+      },
+      {
+        name: "Nagios",
+        detail: "Infrastructure and Service Monitoring",
+        level: "Practised"
+      },
+      {
+        name: "Git & GitHub",
+        detail: "Version Control and Collaboration",
+        level: "Working Knowledge",
+        logos: ["git", "github"]
+      },
+      {
+        name: "Deployment & Configuration Workflows",
+        level: "Hands-On"
+      }
     ]
   },
   {
-    title: "DEVOPS & WORKFLOWS",
-    description: "Version tracking, containerized environments, and deterministic builds.",
+    title: "DEVELOPMENT TOOLS & PRACTICES",
+    description:
+      "Using development tools and structured engineering practices to build, test, debug, document, and maintain software applications.",
+    footerLabel: "Engineering Workflow",
     skills: [
-      { name: "Git & GitHub Workflows", level: "Advanced" },
-      { name: "Docker & Containerization", level: "Proficient" },
-      { name: "Linux Server Administration", level: "Proficient" },
-      { name: "Postman API Documentation", level: "Advanced" },
-      { name: "AI-Augmented Engineering", level: "Disciplined" }
+      { name: "Postman", level: "Working Knowledge", logos: ["postman"] },
+      { name: "API Documentation", level: "Working Knowledge" },
+      { name: "Debugging", level: "Working Knowledge" },
+      { name: "Software Testing", level: "Working Knowledge" },
+      { name: "Application Integration", level: "Working Knowledge" },
+      { name: "Development Workflows", level: "Working Knowledge" }
     ]
   }
 ];
 
 export const SKILL_CATEGORIES_AR: SkillCategory[] = [
   {
-    title: "معمارية واجهات المستخدم (Frontend)",
-    description: "تصميم المكونات التفاعلية، إدارة الحالة المنضبطة، وتجارب استخدام سريعة ومتجاوبة.",
+    title: "تطوير الواجهات الأمامية (Frontend)",
+    description:
+      "بناء واجهات مستخدم متجاوبة وقابلة للوصول والصيانة باستخدام أطر عمل JavaScript الحديثة والتطوير القائم على المكونات.",
+    footerLabel: "الإنتاج ومعمارية الواجهات",
     skills: [
-      { name: "React.js / Next.js", level: "مستوى إنتاجي" },
-      { name: "TypeScript (Strict)", level: "متقدم" },
-      { name: "Tailwind CSS", level: "متقدم" },
-      { name: "واجهات ثنائية اللغة (RTL/LTR)", level: "مستوى إنتاجي" },
-      { name: "إدارة الحالة وسير البيانات", level: "متقدم" }
+      { name: "React.js", level: "إنتاجي", isProductionLevel: true, logos: ["react"] },
+      { name: "Next.js", level: "إنتاجي", isProductionLevel: true, logos: ["nextjs"] },
+      { name: "JavaScript", level: "معرفة عملية", logos: ["javascript"] },
+      { name: "TypeScript", level: "إنتاجي", isProductionLevel: true, logos: ["typescript"] },
+      { name: "HTML5", level: "إنتاجي", isProductionLevel: true, logos: ["html5"] },
+      { name: "CSS3", level: "معرفة عملية", logos: ["css"] },
+      { name: "Tailwind CSS", level: "إنتاجي", isProductionLevel: true, logos: ["tailwind"] },
+      { name: "تصميم الويب المتجاوب", level: "إنتاجي", isProductionLevel: true },
+      { name: "إدارة الحالة (State Management)", level: "معرفة عملية" }
     ]
   },
   {
-    title: "الواجهات الخلفية والخدمات (Backend)",
-    description: "بناء واجهات REST APIs موثوقة، منطق الأعمال، وتوليد المستندات البرمجي.",
+    title: "تطوير الواجهات الخلفية (Backend)",
+    description:
+      "تطوير تطبيقات الخادم وواجهات REST APIs ومنطق الأعمال والخدمات الخلفية باستخدام أطر التطوير الحديثة.",
+    footerLabel: "الإنتاج وخدمات API",
     skills: [
-      { name: "Node.js & Express.js", level: "مستوى إنتاجي" },
-      { name: "ASP.NET Core (C#)", level: "مستوى إنتاجي" },
-      { name: "Python / Django", level: "متقدم" },
-      { name: "تصميم معماريات REST APIs", level: "متقدم" },
-      { name: "محرك المستندات QuestPDF", level: "مستوى إنتاجي" }
+      { name: "Node.js", level: "إنتاجي", isProductionLevel: true, logos: ["nodejs"] },
+      { name: "Express.js", level: "تطبيق عملي", logos: ["express"] },
+      { name: "Python", level: "معرفة عملية", logos: ["python"] },
+      { name: "Django", level: "معرفة عملية", logos: ["django"] },
+      { name: "ASP.NET Core", level: "إنتاجي", isProductionLevel: true, logos: ["dotnet"] },
+      { name: "C#", level: "إنتاجي", isProductionLevel: true },
+      { name: "تطوير واجهات REST API", level: "إنتاجي", isProductionLevel: true },
+      { name: "Entity Framework Core", level: "إنتاجي", isProductionLevel: true },
+      { name: "تكامل واجهات API", level: "إنتاجي", isProductionLevel: true }
     ]
   },
   {
-    title: "قواعد البيانات وهندسة التخزين",
-    description: "التصميم العلائقي المعياري، المخططات المهيكلة، وتحسين أداء الاستعلامات.",
+    title: "قواعد البيانات وإدارة البيانات",
+    description:
+      "العمل مع قواعد البيانات العلائقية والمستندية وتصميم نماذج بيانات مهيكلة وضمان موثوقية حفظ البيانات.",
+    footerLabel: "تصميم وحفظ البيانات",
     skills: [
-      { name: "MySQL / قواعد بيانات علائقية", level: "مستوى إنتاجي" },
-      { name: "MongoDB / قواعد مستندية", level: "متقدم" },
-      { name: "هيكلة وتطبيع البيانات", level: "متقدم" },
-      { name: "تحسين الاستعلامات والفهارس", level: "متقن" },
-      { name: "Entity Framework Core", level: "مستوى إنتاجي" }
+      { name: "MySQL", level: "إنتاجي", isProductionLevel: true, logos: ["mysql"] },
+      { name: "PostgreSQL", level: "إنتاجي", isProductionLevel: true, logos: ["postgresql"] },
+      { name: "MongoDB", level: "تطبيق عملي", logos: ["mongodb"] },
+      { name: "SQLite", level: "معرفة عملية", logos: ["sqlite"] },
+      { name: "تصميم قواعد البيانات", level: "إنتاجي", isProductionLevel: true },
+      { name: "نمذجة البيانات العلائقية", level: "إنتاجي", isProductionLevel: true },
+      { name: "تطبيع قواعد البيانات", level: "معرفة عملية" },
+      { name: "ORM", level: "إنتاجي", isProductionLevel: true },
+      { name: "تحسين الاستعلامات", level: "معرفة عملية" }
     ]
   },
   {
-    title: "الأمان وإدارة الصلاحيات (Security & RBAC)",
-    description: "إدارة الجلسات اللامركزية، وتطبيق نماذج التحكم بالوصول المستند إلى الأدوار.",
+    title: "الأمان والمصادقة",
+    description:
+      "تطبيق آليات أمان التطبيقات والمصادقة وإدارة الصلاحيات والتحكم المنضبط في الوصول إلى موارد النظام.",
+    footerLabel: "ضوابط الوصول والأمان",
     skills: [
-      { name: "إدارة رموز JWT ودورة حياتها", level: "مستوى إنتاجي" },
-      { name: "نظام الصلاحيات المتعدد (RBAC)", level: "مستوى إنتاجي" },
-      { name: "تجزئة كلمات المرور (BCrypt)", level: "مستوى إنتاجي" },
-      { name: "أمان CORS وتصفية الطلبات", level: "متقدم" },
-      { name: "سجلات التتبع والتدقيق", level: "مستوى إنتاجي" }
+      { name: "مصادقة JWT", level: "إنتاجي", isProductionLevel: true, logos: ["jwt"] },
+      { name: "التحكم في الوصول المستند للأدوار (RBAC)", level: "إنتاجي", isProductionLevel: true },
+      { name: "تجزئة كلمات المرور", level: "إنتاجي", isProductionLevel: true },
+      { name: "CORS", level: "إنتاجي", isProductionLevel: true },
+      { name: "التحقق من الطلبات (Request Validation)", level: "إنتاجي", isProductionLevel: true },
+      { name: "المصادقة والتفويض", level: "إنتاجي", isProductionLevel: true },
+      { name: "ممارسات أمان واجهات API", level: "إنتاجي", isProductionLevel: true }
     ]
   },
   {
-    title: "الأنظمة الدولية وثنائية اللغة",
-    description: "خبرة في تسليم حلول برمجية لأسواق الخليج العربي (الإمارات، عُمان) مع دعم كامل لاتجاهات RTL/LTR.",
+    title: "DevOps والبنية التحتية",
+    description:
+      "فهم نشر التطبيقات وتهيئة البنية التحتية والحاويات والأتمتة والمراقبة عبر مسارات عمل DevOps العملية.",
+    footerLabel: "تطبيق عملي وبنية تحتية",
     skills: [
-      { name: "واجهات ثنائية الاتجاه (RTL / LTR)", level: "مستوى إنتاجي" },
-      { name: "تعريب احترافي بالعربية الفصحى", level: "مستوى إنتاجي" },
-      { name: "خبرة مشاريع في الإمارات وعُمان", level: "خبرة مشاريع" },
-      { name: "حسابات الضرائب وتعدد العملات", level: "مستوى إنتاجي" },
-      { name: "التواصل وإدارة المشاريع الدولية", level: "نشط" }
+      {
+        name: "Linux",
+        detail: "إدارة أنظمة التشغيل",
+        level: "تطبيق عملي",
+        logos: ["linux"]
+      },
+      {
+        name: "المحاكاة الافتراضية (Virtualization)",
+        detail: "بيئات الأجهزة الافتراضية",
+        level: "تطبيق عملي"
+      },
+      {
+        name: "Docker",
+        detail: "الحاويات (Containerization)",
+        level: "معرفة عملية",
+        logos: ["docker"]
+      },
+      {
+        name: "Terraform",
+        detail: "البنية التحتية كبرمجيات (IaC)",
+        level: "تمارين عملية",
+        logos: ["terraform"]
+      },
+      {
+        name: "Ansible",
+        detail: "إدارة التهيئة والأتمتة",
+        level: "تمارين عملية",
+        logos: ["ansible"]
+      },
+      {
+        name: "Puppet",
+        detail: "إدارة التهيئة (Configuration Management)",
+        level: "تمارين عملية",
+        logos: ["puppet"]
+      },
+      {
+        name: "Nagios",
+        detail: "مراقبة البنية التحتية والخدمات",
+        level: "تمارين عملية"
+      },
+      {
+        name: "Git & GitHub",
+        detail: "التحكم في الإصدارات والتعاون",
+        level: "معرفة عملية",
+        logos: ["git", "github"]
+      },
+      {
+        name: "مسارات النشر والتهيئة",
+        level: "تطبيق عملي"
+      }
     ]
   },
   {
-    title: "أدوات التشغيل وهندسة النظم (DevOps)",
-    description: "إدارة الإصدارات، الحاويات، وبيئات التشغيل السحابي المنضبطة.",
+    title: "أدوات وممارسات التطوير",
+    description:
+      "استخدام أدوات التطوير والممارسات الهندسية المنظمة لبناء التطبيقات واختبارها وتصحيحها وتوثيقها وصيانتها.",
+    footerLabel: "منهجية التطوير",
     skills: [
-      { name: "إدارة مستودعات Git & GitHub", level: "متقدم" },
-      { name: "حاويات Docker", level: "متقن" },
-      { name: "إدارة خوادم Linux", level: "متقن" },
-      { name: "توثيق واجهات Postman", level: "متقدم" },
-      { name: "تطوير مدعوم بالذكاء الاصطناعي", level: "منضبط" }
+      { name: "Postman", level: "معرفة عملية", logos: ["postman"] },
+      { name: "توثيق واجهات API", level: "معرفة عملية" },
+      { name: "تصحيح الأخطاء (Debugging)", level: "معرفة عملية" },
+      { name: "اختبار البرمجيات (Software Testing)", level: "معرفة عملية" },
+      { name: "تكامل التطبيقات", level: "معرفة عملية" },
+      { name: "مسارات عمل التطوير", level: "معرفة عملية" }
     ]
   }
 ];
@@ -198,7 +347,7 @@ export const TECH_MARQUEE_ITEMS_AR: string[] = [
   "MONGODB",
   "ENTITY FRAMEWORK CORE",
   "المصادقة وإدارة الصلاحيات (JWT / RBAC)",
-  "حاويات DOCKER",
+  "DOCKER",
   "دعم اللغتين العربية والإنجليزية",
   "دعم الاتجاهين RTL / LTR"
 ];
