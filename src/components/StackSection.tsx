@@ -75,37 +75,25 @@ export const StackSection: React.FC = () => {
                   {cat.skills.map((skill) => (
                     <div
                       key={skill.name}
-                      className="group/item p-2.5 rounded-xl bg-white/60 hover:bg-white/85 border border-[#363636]/10 hover:border-[#248a61]/30 flex items-center justify-between gap-2.5 text-xs font-poppins transition-colors"
+                      className="group/item p-2.5 rounded-xl bg-white/60 hover:bg-white/85 border border-[#363636]/10 hover:border-[#248a61]/30 flex items-center gap-2.5 text-xs font-poppins transition-colors"
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        {skill.logos && skill.logos.length > 0 && (
-                          <span className="inline-flex items-center gap-1 shrink-0 text-[#363636]/70 group-hover/item:text-[#248a61] transition-colors">
-                            {skill.logos.map((logoKey) => (
-                              <TechLogo key={logoKey} name={logoKey} className="w-4 h-4 shrink-0" />
-                            ))}
-                          </span>
-                        )}
-                        <div className="min-w-0">
-                          <span className="font-semibold text-[#363636] block leading-snug break-words">
-                            <bdi>{skill.name}</bdi>
-                          </span>
-                          {skill.detail && (
-                            <span className="text-[11px] font-normal text-[#363636]/65 block leading-snug">
-                              {skill.detail}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {skill.level && (
-                        <span
-                          className={`text-[10px] font-medium uppercase tracking-wider shrink-0 ${
-                            skill.isProductionLevel ? 'text-[#1b6a4a]' : 'text-[#363636]/65'
-                          }`}
-                        >
-                          {skill.level}
+                      {skill.logos && skill.logos.length > 0 && (
+                        <span className="inline-flex items-center gap-1 shrink-0 text-[#363636]/70 group-hover/item:text-[#248a61] transition-colors">
+                          {skill.logos.map((logoKey) => (
+                            <TechLogo key={logoKey} name={logoKey} className="w-4 h-4 shrink-0" />
+                          ))}
                         </span>
                       )}
+                      <div className="min-w-0 flex-1">
+                        <span className="font-semibold text-[#363636] block leading-snug break-words">
+                          <bdi>{skill.name}</bdi>
+                        </span>
+                        {skill.detail && (
+                          <span className="text-[11px] font-normal text-[#363636]/65 block leading-snug">
+                            {skill.detail}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
